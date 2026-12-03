@@ -1,0 +1,27 @@
+  <section id="fb" class="fb" aria-labelledby="fb-h">
+    <div class="fb-ey">자료집 웹페이지 시범 운영</div>
+    <h2 id="fb-h">이번 웹 자료집, 어떠셨나요?</h2>
+    <p class="fb-lead">이번 달 자료집은 처음으로 웹페이지로 준비해 보았습니다. 보시면서 느끼신 점을 남겨 주시면 다음 자료집에 담아내겠습니다. (이름 없이 익명으로 전달됩니다.)</p>
+    <form id="fb-form" novalidate>
+      <fieldset>
+        <legend>만족도</legend>
+        <div class="stars">
+          <input type="radio" name="score" id="sc1" value="1"><label for="sc1"><b>1</b><span>매우<br>불만족</span></label>
+          <input type="radio" name="score" id="sc2" value="2"><label for="sc2"><b>2</b><span>불만족</span></label>
+          <input type="radio" name="score" id="sc3" value="3"><label for="sc3"><b>3</b><span>보통</span></label>
+          <input type="radio" name="score" id="sc4" value="4"><label for="sc4"><b>4</b><span>만족</span></label>
+          <input type="radio" name="score" id="sc5" value="5"><label for="sc5"><b>5</b><span>매우<br>만족</span></label>
+        </div>
+      </fieldset>
+      <label for="fb-c" style="display:block;font-size:15px;font-weight:700;margin-bottom:8px">의견 <span style="font-weight:400;color:var(--sub);font-size:13.5px">(선택)</span></label>
+      <textarea id="fb-c" name="comment" maxlength="1000" placeholder="좋았던 점, 불편했던 점, 바라는 점을 자유롭게 적어 주세요."></textarea>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">의견 보내기</button>
+      <div class="msg" id="fb-msg" role="status" aria-live="polite"></div>
+    </form>
+    <div class="done" id="fb-done" hidden>
+      <b>소중한 의견 감사합니다.</b>
+      <span style="font-size:14px;color:var(--sub)">보내 주신 의견은 다음 자료집을 준비하는 데 잘 살피겠습니다.</span><br>
+      <button type="button" id="fb-again">의견 하나 더 남기기</button>
+    </div>
+  </section>
