@@ -77,6 +77,15 @@
   .linkcard b{display:block;font-size:15.5px}
   .linkcard span{font-size:13px;opacity:.85}
   .linkcard .arr{font-size:22px;flex:none}
+  .send{display:grid;gap:8px;margin:14px 0 10px}
+  .sbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;border:0;border-radius:12px;padding:14px 16px;cursor:pointer;text-decoration:none}
+  .sbtn .ic{font-size:22px;line-height:1}
+  .sbtn b{display:block;font-size:16px}
+  .sbtn small{display:block;font-size:13px;opacity:.8;margin-top:1px}
+  .sbtn.kakao{background:#fee500;color:#191919}
+  .sbtn.copy{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .sbtn.copy.done{background:#e3f2ea;border-color:#e3f2ea;color:#2f6b49}
+  pre.form{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--card);border:1px dashed #c9ced4;border-radius:10px;padding:12px 14px;margin:0 0 8px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -109,7 +118,17 @@
 
   <section>
     <h2><span class="num">3</span>보내주시는 방법</h2>
-    <p>한글·워드·PDF 파일이나 카카오톡 메시지 등 편하신 방식으로 보내주시면 됩니다. 사진도 함께 보내주시면 정단회 자료에 담아 함께 나누겠습니다.</p>
+    <p>아래 <b>카톡으로 보내기</b>를 누르시면 수위단회사무처 '정단회 자료 접수' 대화방이 열립니다. 글, 한글·워드·PDF 파일, 사진 모두 그곳으로 보내주시면 정단회 자료에 담아 함께 나누겠습니다.</p>
+    <div class="send">
+      <a class="sbtn kakao" href="https://open.kakao.com/o/sZ8TUMZi" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>카톡으로 보내기</b><small>'정단회 자료 접수' 대화방 열기</small></span></a>
+      <button type="button" class="sbtn copy" id="copyForm"><span class="ic">📋</span><span><b>양식 복사하기</b><small>대화창에 붙여 빈칸만 채우시면 됩니다</small></span></button>
+    </div>
+    <pre class="form" id="formText">[12월 정단회 상황보고] ○항 ○단
+■ 공동교화·교당/기관 특항:
+■ 훈련·기도·봉공:
+■ 문답·감정·해오:
+■ 단원 소식:</pre>
+    <p class="note">따로 실을 내용이 없으시면 "특이사항 없음, 구두 보고"처럼 짧게 보내주셔도 됩니다.</p>
   </section>
 
   <div class="closing">
@@ -159,6 +178,14 @@
       catch(_){err.textContent='비밀번호가 맞지 않습니다.';inp.select();}
     });
   })();
+</script>
+<script>
+(()=>{const b=document.getElementById('copyForm'),t=document.getElementById('formText');if(!b||!t)return;
+const lab=b.querySelector('b'),org=lab.textContent;
+function ok(){b.classList.add('done');lab.textContent='복사되었습니다';setTimeout(()=>{b.classList.remove('done');lab.textContent=org;},2200);}
+b.addEventListener('click',()=>{const s=t.textContent;
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(ok,fallback);}else fallback();
+function fallback(){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}a.remove();}});})();
 </script>
 </body>
 </html>
