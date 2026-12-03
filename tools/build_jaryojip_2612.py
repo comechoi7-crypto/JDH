@@ -682,7 +682,7 @@ page = f'''<!DOCTYPE html>
       <p><b>제출기한: 12월 31일(수)</b></p>
       {table(['대 주 제', '세 부 내 용(예시)'], TOPIC)}
       <aside class="sendside"><div class="sendin">
-        <div class="sst">의견 보내기</div>
+        <div class="sst">원기 112년 정단회 회화 주제 제출하기</div>
         <a class="sbtn kakao" href="https://open.kakao.com/o/sZ8TUMZi" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>카톡으로 보내기</b><small>'정단회 자료 접수' 대화방 열기</small></span></a>
         <button type="button" class="sbtn copy" id="copyTopic"><span class="ic">📋</span><span><b>양식 복사하기</b><small>대화창에 붙여 빈칸만 채우시면 됩니다</small></span></button>
         <pre class="form" id="topicText">[원기112년 정단회 회화 주제 의견] 법명:
