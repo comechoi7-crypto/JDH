@@ -333,7 +333,7 @@ EXTRA_CSS = '''
   details.plan>summary::-webkit-details-marker{display:none}
   details.plan>summary::after{content:"펼치기 ▾";font-weight:400;font-size:12.5px;white-space:nowrap}
   details.plan[open]>summary::after{content:"접기 ▴"}
-  .plan-body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+  .plan-body{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px 18px;margin:8px 0 6px}
   .plan-body p{margin:0 0 5px;font-size:14.5px;word-break:keep-all}
   .plan-body .pg-h{font-weight:700;color:var(--accent);margin-top:12px}
   .plan-body .pg-goal{padding-left:14px}
@@ -414,8 +414,8 @@ page = f'''<!DOCTYPE html>
         <a href="#x-op1">1. 의견제출안 처리 보고</a>
         <a href="#x-op2">2. 정단회 보고건</a></div>
       <div class="mg"><a class="mh" href="#s4">Ⅳ. 안건 협의</a>
-        <a href="#x-p1" data-open="p1">1. 원기 112년 출가교화단 운영계획(안)</a>
-        <a href="#x-p2" data-open="p2">2. 원기 112년 정단회 운영계획(안)</a>
+        <a href="#x-p1">1. 원기 112년 출가교화단 운영계획(안)</a>
+        <a href="#x-p2">2. 원기 112년 정단회 운영계획(안)</a>
         <a href="#x-p3">3. 원기 112년 출가교화단보 발행계획(안)</a></div>
       <div class="mg"><a class="mh" href="#s5">Ⅴ. 기 타</a>
         <a href="#x-e1">1. 원기 112년 항단훈련단회 일정 안내</a>
@@ -485,16 +485,14 @@ page = f'''<!DOCTYPE html>
     <p class="legend">※ 지난해 계획과 달라진 곳: <ins>붉은 글씨</ins>는 새로 넣은 내용, <del>줄 그은 글씨</del>는 빼는 내용입니다.</p>
 
     <h3 class="sub" id="x-p1">1. 원기 112년 출가교화단 운영계획(안)</h3>
-    <details class="plan" id="p1"><summary>원기 112년 출가교화단 운영계획(안) 전문</summary>
-    <div class="plan-body">
+    <div class="plan-body" id="p1">
 {plan1}
-    </div></details>
+    </div>
 
     <h3 class="sub" id="x-p2">2. 원기 112년 정단회 운영계획(안)</h3>
-    <details class="plan" id="p2"><summary>가. 정단회 회순 · 참고) 문답감정해오 내용</summary>
-    <div class="plan-body">
+    <div class="plan-body" id="p2">
 {plan2}
-    </div></details>
+    </div>
     <div class="h5">나. 순회 정단회 운영</div>
     {table(['일시', '교 구'], [('4월 6~7일(화,수)', '제주교구 제주국제마음센터')])}
     <div class="h5">다. 항단상황보고</div>
