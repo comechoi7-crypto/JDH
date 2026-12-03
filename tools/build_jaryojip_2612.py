@@ -6,6 +6,7 @@
 - jaryojip_base.css    : 11월 자료집과 같은 디자인
 - jaryojip_base.js     : 탭·이전/다음 글·피드백 스크립트(11월과 같음)
 - jaryojip_fb.html     : 하단 의견 남기기 폼
+- jaryojip_side.css/js : 왼쪽 따라다니는 목차(PC 사이드바, 휴대폰은 '목차' 버튼 → 서랍)
 그림(jaryojip/ 안): emblem.png, hd-cal.jpg(항단훈련단회 가안), sb-page.jpg(신분검사 페이지 변경)
 """
 import html, json, os, re, sys
@@ -13,8 +14,8 @@ import html, json, os, re, sys
 repo = sys.argv[1]
 T = lambda *p: os.path.join(repo, 'tools', *p)
 src = json.load(open(T('src_2612.json'), encoding='utf-8'))
-css = open(T('jaryojip_base.css'), encoding='utf-8').read()
-js = open(T('jaryojip_base.js'), encoding='utf-8').read()
+css = open(T('jaryojip_base.css'), encoding='utf-8').read() + open(T('jaryojip_side.css'), encoding='utf-8').read()
+js = open(T('jaryojip_side.js'), encoding='utf-8').read() + open(T('jaryojip_base.js'), encoding='utf-8').read()  # 왼쪽 목차를 먼저 만들어야 이름(.nm) 클릭이 함께 걸린다
 fb = open(T('jaryojip_fb.html'), encoding='utf-8').read()
 E = html.escape
 

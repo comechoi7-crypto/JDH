@@ -1,0 +1,30 @@
+
+  /* ── 왼쪽 따라다니는 목차 (PC: 고정 사이드바 / 휴대폰: 목차 버튼 → 서랍) ── */
+  #side{position:fixed;z-index:8;background:var(--card);border:1px solid var(--line);overflow-y:auto;font-size:14px;line-height:1.45;scrollbar-width:thin}
+  #side .st{font-size:12.5px;font-weight:700;color:var(--warm);letter-spacing:.06em;padding:0 4px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  #side a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px}
+  #side a:hover{background:var(--soft)}
+  #side .g{margin:2px 0}
+  #side a.mh{font-weight:700;color:var(--accent)}
+  #side .subs{padding-left:10px;border-left:2px solid var(--line);margin:2px 0 6px 10px}
+  #side .subs a{font-size:13.5px;color:var(--sub)}
+  #side .subs .nm{text-decoration:none;cursor:pointer}
+  #side .subs .nm:hover{color:var(--accent);text-decoration:underline}
+  #side a.on{background:var(--accent);color:#fff}
+  #side a.on .nm{color:#fff}
+  #side .subs a.on{background:var(--soft);color:var(--accent);font-weight:700}
+  #side .subs a.on .nm{color:var(--accent)}
+  #side .lone{font-weight:600}
+  #side-btn,#side-dim{display:none}
+  @media(min-width:1120px){
+    #side{top:24px;left:max(16px,calc(50% - 380px - 266px));width:240px;max-height:calc(100vh - 48px);border-radius:12px;padding:14px 10px}
+    nav.toc{display:none}
+    section,h3.sub{scroll-margin-top:20px}
+  }
+  @media(max-width:1119px){
+    #side{top:0;left:0;bottom:0;width:min(300px,84vw);padding:20px 12px 28px;border-width:0 1px 0 0;transform:translateX(-102%);transition:transform .22s ease;box-shadow:4px 0 18px rgba(0,0,0,.12)}
+    body.side-on #side{transform:none}
+    #side-dim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:7}
+    body.side-on #side-dim{display:block}
+    #side-btn{display:flex;align-items:center;gap:6px;position:fixed;left:14px;bottom:18px;z-index:6;font:inherit;font-size:14px;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:99px;padding:10px 16px;box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer}
+  }
