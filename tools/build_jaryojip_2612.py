@@ -7,7 +7,7 @@
 - jaryojip_base.js     : 탭·이전/다음 글·피드백 스크립트(11월과 같음)
 - jaryojip_fb.html     : 하단 의견 남기기 폼
 - jaryojip_side.css/js : 왼쪽 따라다니는 목차(PC 사이드바, 휴대폰은 '목차' 버튼 → 서랍)
-그림(jaryojip/ 안): emblem.png, hd-cal.jpg(항단훈련단회 가안), sb-page.jpg(신분검사 페이지 변경)
+그림(jaryojip/ 안): emblem.png, hd-cal-1203.jpg(항단훈련단회 일정(안), sik/hangdan112/schedule/a4.jpg), sb-page.jpg(신분검사 페이지 변경)
 """
 import html, json, os, re, sys
 
@@ -311,15 +311,16 @@ DBG = [('1월', '감항 2단'), ('2월', '간항 1단'), ('3월', '간항 2단')
        ('11월', '곤항 1단'), ('12월', '곤항 2단')]
 
 # 항단훈련단회 가안 (그림 내용을 날짜순으로 옮김)
-HD = [('5월 24일(월)', '간항1단', '대전충남/충북', '14시'), ('5월 26일(수)', '진항1단', '대구경북', '14시'),
-      ('5월 27일(목)', '손항2단', '부산울산', '10시'), ('5월 28일(금)', '손항1단', '경남', '10시'),
-      ('5월 29일(토)', '간항2단', '총부', '9시'), ('5월 29일(토)', '진항2단', '총부', '14시'),
-      ('6월 4일(금)', '감항1단', '서울', '14시'), ('6월 5일(토)', '이항2단', '총부', '9시'),
-      ('6월 7일(월)', '곤항2단', '영광/제주', '10시'), ('6월 10일(목)', '이항1단', '중앙', '10시'),
-      ('6월 11일(금)', '곤항1단', '광주전남', '10시'), ('6월 12일(토)', '건항1단', '총부', '9시'),
-      ('6월 12일(토)', '건항2단', '총부', '14시'), ('7월 5일(월)', '감항2단', '경기인천', '10시'),
-      ('7월 6일(화)', '태항1단', '전북', '14시'), ('7월 8일(목)', '태항2단', '전북', '14시')]
-hd_rows = [(d, f'<b>{h}</b>', p, t) for d, h, p, t in HD]
+HD = [  # sik/hangdan112/schedule 일정(안) 12/3 조정 반영
+      ('5/22(토)', '이항2단', '총부', '9시', '상임중앙'), ('5/24(월)', '간항1단', '대전충남/충북', '14시', '상임중앙'),
+      ('5/26(수)', '이항1단', '중앙', '10시', '상임중앙'), ('5/28(금)', '감항2단', '경기인천', '10시', '중앙'),
+      ('5/29(토)', '진항2단', '총부', '9시', '중앙'), ('6/4(금)', '태항1단', '전북', '14시', '상임중앙'),
+      ('6/5(토)', '건항1단', '총부', '9시', '상임중앙'), ('6/5(토)', '건항2단', '총부', '14시', '상임중앙'),
+      ('6/7(월)', '곤항2단', '영광/제주', '10시', '상임중앙'), ('6/10(목)', '진항1단', '대구경북', '14시', '중앙'),
+      ('6/11(금)', '손항2단', '부산울산', '10시', '중앙'), ('6/12(토)', '손항1단', '경남', '10시', '중앙'),
+      ('6/14(월)', '곤항1단', '광주전남', '10시', '중앙'), ('6/25(금)', '감항1단', '서울', '14시', '중앙'),
+      ('6/26(토)', '간항2단', '총부', '9시', '중앙'), ('7/8(목)', '태항2단', '전북', '14시', '상임중앙')]
+hd_rows = [(d, f'<b>{h}</b>', p, t, c) for d, h, p, t, c in HD]
 
 TOPIC = [('공부', '상시일기 점검 체계<br>마음공부 실천법'),
          ('교화', '교화단 활성화<br>지역·기관 교화 연계<br>교당 중심 교화 자립'),
@@ -357,6 +358,8 @@ EXTRA_CSS = '''
   .tb td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .tb tr.sum td,.tb tr.sum th{font-weight:700;background:var(--soft)}
   .tb small{color:var(--sub);font-size:12.5px}
+  .hdt th,.hdt td{white-space:nowrap;padding:8px 8px}
+  @media(max-width:520px){.hdt th,.hdt td{font-size:13px;padding:7px 5px}}
   .halves{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 4px}
   @media(min-width:620px){.halves{grid-template-columns:1fr 1fr}}
   #opbar{position:fixed;z-index:8;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 6px 20px rgba(30,58,95,.18)}
@@ -375,7 +378,7 @@ EXTRA_CSS = '''
   .tl small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
   .tl.mc{border-color:color-mix(in srgb,var(--mc) 35%,#fff)}
   .tl.mc em{background:var(--mc);color:#fff}
-  .tl.mc b{color:var(--mc)}
+  .tl.mc b{color:var(--ink)}
   .tl.off{background:transparent;border-style:dashed}
   .tl.off em{background:none;color:var(--sub)}
   .tl.off b{color:var(--sub);font-weight:400}
@@ -630,10 +633,10 @@ page = f'''<!DOCTYPE html>
         <li>② 항단훈련단회는 항단장님 주관으로 출가교화단 회순에 따라 진행하며, 수위단 중앙께서 함께하시어 종법사님의 경륜과 출가교화단 운영 방향을 전달하실 예정입니다. 아울러 항단 운영 현황과 각단 지도·관리 상황을 점검하고, 공부·교화·친애·창의를 중심으로 항단 및 각단의 실천 사례와 공부담을 나누는 자리로 마련하고자 합니다.</li>
         <li>③ 수위단회사무처에서는 원기112년 항단훈련단회 일정 가안을 아래와 같이 마련하였습니다.</li>
       </ul>
-      <figure class="fig"><img src="hd-cal.jpg" alt="원기112년 항단훈련단회 일정 가안 달력 (5월 23일~7월 17일)"><figcaption>그림을 누르면 크게 볼 수 있습니다.</figcaption></figure>
-      <h4>항단별 가안 일정 (날짜순)</h4>
-      {table(['날짜', '항단', '장소', '시간'], hd_rows)}
-      <p class="note2">※ 위 표는 가안 달력의 항단훈련단회 일정을 날짜순으로 옮긴 것입니다. 6월 13일(일)~7월 3일(토)은 종법사님 해외 일정 기간이며, 7월 14일 정단회에서 결과를 보고합니다.</p>
+      <figure class="fig"><img src="hd-cal-1203.jpg" alt="원기112년 항단훈련단회 일정(안) 달력 (5월 22일~7월 14일)과 일정 수립 기준"><figcaption>그림을 누르면 크게 볼 수 있습니다.</figcaption></figure>
+      <h4>항단별 일정(안) (날짜순) <small style="font-weight:400;color:var(--sub)">5월 22일 ~ 7월 8일 · 16회</small></h4>
+      {table(['날짜', '항단', '지역', '시간', '순회'], hd_rows, cls='tb hdt')}
+      <p class="note2">※ 6월 13일(일)~7월 3일(토)은 종법사님 해외 일정 기간입니다. 7월 9일 종합보고자료를 작성하여 7월 14일 정단회에서 결과를 보고합니다. 순회는 원기110년과 교차하여 중앙님 8개 항단, 상임중앙님 8개 항단으로 나누었습니다. 항단별 장소와 시간은 2월까지 조정 기간을 거쳐 정합니다.</p>
       <ul class="steps" style="margin-top:12px">
         <li>④ 항단장님께서는 가안 일정에 개최가 가능하신지 살펴보시고, 개최가 어렵거나 조정이 필요하실 경우 희망 일정을 <b>1월 6일까지</b> 수위단회사무처로 알려주시기 바랍니다. 보내주신 의견을 종합하여 항단별 일정을 조정하겠습니다.</li>
         <li>⑤ 조정된 일정과 운영계획은 정단회(1~2월)에 보고한 뒤 다시 안내드리겠습니다. 훈련단회 회순과 기초자료는 수위단회사무처에서 준비하여 사전에 공유드리겠습니다.</li>
