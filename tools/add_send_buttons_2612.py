@@ -8,7 +8,7 @@ import os, sys
 KAKAO = 'https://open.kakao.com/o/sZ8TUMZi'
 MONTH = '12월'
 OLD = '<p>한글·워드·PDF 파일이나 카카오톡 메시지 등 편하신 방식으로 보내주시면 됩니다. 사진도 함께 보내주시면 정단회 자료에 담아 함께 나누겠습니다.</p>\n  </section>'
-NEW = f'''<p>아래 <b>카톡으로 보내기</b>를 누르시면 수위단회사무처 '정단회 자료 접수' 대화방이 열립니다. 글, 한글·워드·PDF 파일, 사진 모두 그곳으로 보내주시면 정단회 자료에 담아 함께 나누겠습니다.</p>
+NEW = f'''<p><b>① 양식 복사하기</b>로 양식을 복사하신 뒤 <b>② 카톡으로 보내기</b>를 누르시면 수위단회사무처 '정단회 자료 접수' 대화방이 열립니다. 양식을 붙여 빈칸을 채워 보내주시고, 한글·워드·PDF 파일이나 사진도 그곳으로 보내주시면 정단회 자료에 담아 함께 나누겠습니다.</p>
     <div class="send">
       <a class="sbtn kakao" href="{KAKAO}" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>카톡으로 보내기</b><small>'정단회 자료 접수' 대화방 열기</small></span></a>
       <button type="button" class="sbtn copy" id="copyForm"><span class="ic">📋</span><span><b>양식 복사하기</b><small>대화창에 붙여 빈칸만 채우시면 됩니다</small></span></button>
