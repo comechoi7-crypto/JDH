@@ -346,6 +346,24 @@ ACC = '''<div class="tbw"><table class="tb acc">
 </tbody></table></div>'''
 
 EXTRA_CSS = '''
+  /* 회화 주제 의견: 카톡 보내기·양식 복사 (PC 오른쪽 / 휴대폰 표 아래) */
+  .topicbox{position:relative}
+  .sendside{margin-top:16px}
+  .sendin{display:grid;gap:8px}
+  .sendside .sst{font-size:12.5px;font-weight:700;color:var(--warm);letter-spacing:.06em}
+  .sbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;text-decoration:none}
+  .sbtn .ic{font-size:20px;line-height:1}
+  .sbtn b{display:block;font-size:15px}
+  .sbtn small{display:block;font-size:12.5px;opacity:.8;margin-top:1px}
+  .sbtn.kakao{background:#fee500;color:#191919}
+  .sbtn.copy{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .sbtn.copy.done{background:#e3f2ea;border-color:#e3f2ea;color:#2f6b49}
+  pre.form{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.6;background:var(--card);border:1px dashed #c9ced4;border-radius:10px;padding:10px 12px;margin:0;color:var(--sub)}
+  @media(min-width:1120px){
+    .sendside{position:absolute;top:0;bottom:0;left:calc(100% + 22px);width:250px;margin:0}
+    .sendin{position:sticky;top:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+  }
+
   .tabs button small{font-size:11.5px;opacity:.8}
   .nosub{text-align:center;color:var(--sub);background:var(--bg);border-radius:10px;padding:26px 10px;margin:4px 0 14px;font-size:15px}
   .ord3{grid-template-columns:repeat(2,1fr)}
@@ -657,12 +675,21 @@ page = f'''<!DOCTYPE html>
     </div>
 
     <h3 class="sub" id="x-e3">3. 원기 112년 정단회 회화 주제 의견 수렴 안내</h3>
-    <div class="box">
+    <div class="box topicbox">
       <p>정단회에서 정단원들과 자유롭게 회화하고, 함께 고민하며 혜두를 단련할 회화 주제를 선정하고자 합니다.</p>
       <p>이에 평소 의문이 들었던 내용, 교화에 대한 고민, 교리에 대한 해석, 혹은 정단회에서 함께 나누고 싶은 주제를 자유롭게 적어주시기 바랍니다.</p>
       <p>정단원님들께서 적어주신 의견은 사무처에서 취합하여, 원기 112년 정단회 회화 주제 및 운영 방향 설정의 기초자료로 삼겠습니다.</p>
       <p><b>제출기한: 12월 31일(수)</b></p>
       {table(['대 주 제', '세 부 내 용(예시)'], TOPIC)}
+      <aside class="sendside"><div class="sendin">
+        <div class="sst">의견 보내기</div>
+        <a class="sbtn kakao" href="https://open.kakao.com/o/sZ8TUMZi" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>카톡으로 보내기</b><small>'정단회 자료 접수' 대화방 열기</small></span></a>
+        <button type="button" class="sbtn copy" id="copyTopic"><span class="ic">📋</span><span><b>양식 복사하기</b><small>대화창에 붙여 빈칸만 채우시면 됩니다</small></span></button>
+        <pre class="form" id="topicText">[원기112년 정단회 회화 주제 의견] 법명:
+■ 대주제(공부·교화·친애·교단현황·기타):
+■ 나누고 싶은 주제:
+■ 제안 배경(선택):</pre>
+      </div></aside>
     </div>
 
     <h3 class="sub" id="x-e4">4. 정단회비 회계 내역 보고</h3>
@@ -705,6 +732,14 @@ page = f'''<!DOCTYPE html>
   const lb=document.getElementById('lb');
   document.querySelectorAll('.fig img').forEach(i=>i.addEventListener('click',()=>{{lb.querySelector('img').src=i.src;lb.classList.add('on');}}));
   lb.addEventListener('click',()=>lb.classList.remove('on'));
+</script>
+<script>
+(()=>{{const b=document.getElementById('copyTopic'),t=document.getElementById('topicText');if(!b||!t)return;
+const lab=b.querySelector('b'),org=lab.textContent;
+function ok(){{b.classList.add('done');lab.textContent='복사되었습니다';setTimeout(()=>{{b.classList.remove('done');lab.textContent=org;}},2200);}}
+b.addEventListener('click',()=>{{const s=t.textContent;
+if(navigator.clipboard&&window.isSecureContext){{navigator.clipboard.writeText(s).then(ok,fallback);}}else fallback();
+function fallback(){{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{{document.execCommand('copy');ok();}}catch(e){{}}a.remove();}}}});}})();
 </script>
 </body>
 </html>
