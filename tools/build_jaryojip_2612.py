@@ -235,6 +235,11 @@ def half_table(head, rows):
         return f'<div class="half"><div class="hcap">{cap}</div><table class="tb mt"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
     return '<div class="halves">' + one('1월 ~ 6월', a) + one('7월 ~ 12월', b) + '</div>'
 
+# 출가교화단보 월호별 색(단보 표지 색 체계)
+MONTH_COLOR = {'1월': '#A23B3B', '2월': '#5B4B8A', '3월': '#4F7A2E', '4월': '#9A6512', '5월': '#B5476F',
+               '6월': '#4E6578', '7월': '#2B7180', '9월': '#2C4A7A', '10월': '#A0522D', '11월': '#7A5C3E',
+               '12월': '#5F7FAE'}
+
 def tiles(rows):
     """짧은 월별 목록을 작은 칸 12개로(넓은 화면 6칸×2줄, 휴대폰 3칸×4줄)."""
     out = []
@@ -242,7 +247,9 @@ def tiles(rows):
         m = r[0] if r[0].endswith('월') else r[0] + '월'
         off = ' off' if r[1] in ('휴간', '휴 회') else ''
         sub = f'<small>{r[2]}</small>' if len(r) > 2 and r[2] else ''
-        out.append(f'<div class="tl{off}"><em>{m}</em><b>{r[1]}</b>{sub}</div>')
+        c = MONTH_COLOR.get(m) if not off else None
+        st = f' style="--mc:{c}"' if c else ''
+        out.append(f'<div class="tl{off}{" mc" if c else ""}"{st}><em>{m}</em><b>{r[1]}</b>{sub}</div>')
     return '<div class="tiles">' + ''.join(out) + '</div>'
 
 HANG = [('1', '이항1단, 이항2단, 곤항1단, 곤항2단'), ('2', '건항1단, 건항2단, 감항1단, 감항2단'),
@@ -366,6 +373,9 @@ EXTRA_CSS = '''
   .tl em{display:block;font-style:normal;background:var(--soft);color:var(--accent);font-weight:700;font-size:14px;padding:4px 0;margin-bottom:6px}
   .tl b{display:block;font-size:14.5px;line-height:1.35;padding:0 4px;word-break:keep-all}
   .tl small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+  .tl.mc{border-color:color-mix(in srgb,var(--mc) 35%,#fff)}
+  .tl.mc em{background:var(--mc);color:#fff}
+  .tl.mc b{color:var(--mc)}
   .tl.off{background:transparent;border-style:dashed}
   .tl.off em{background:none;color:var(--sub)}
   .tl.off b{color:var(--sub);font-weight:400}
