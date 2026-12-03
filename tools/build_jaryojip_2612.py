@@ -233,6 +233,16 @@ def half_table(head, rows):
         return f'<div class="half"><div class="hcap">{cap}</div><table class="tb mt"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
     return '<div class="halves">' + one('1월 ~ 6월', a) + one('7월 ~ 12월', b) + '</div>'
 
+def tiles(rows):
+    """짧은 월별 목록을 작은 칸 12개로(넓은 화면 6칸×2줄, 휴대폰 3칸×4줄)."""
+    out = []
+    for r in rows:
+        m = r[0] if r[0].endswith('월') else r[0] + '월'
+        off = ' off' if r[1] in ('휴간', '휴 회') else ''
+        sub = f'<small>{r[2]}</small>' if len(r) > 2 and r[2] else ''
+        out.append(f'<div class="tl{off}"><em>{m}</em><b>{r[1]}</b>{sub}</div>')
+    return '<div class="tiles">' + ''.join(out) + '</div>'
+
 HANG = [('1', '이항1단, 이항2단, 곤항1단, 곤항2단'), ('2', '건항1단, 건항2단, 감항1단, 감항2단'),
         ('3', '간항1단, 간항2단, 진항1단, 진항2단'), ('4', '손항1단, 손항2단, 이항1단, 이항2단'),
         ('5', '곤항1단, 곤항2단, 태항1단, 태항2단'), ('6', '건항1단, 건항2단, 감항1단, 감항2단'),
@@ -339,6 +349,15 @@ EXTRA_CSS = '''
   .tb small{color:var(--sub);font-size:12.5px}
   .halves{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 4px}
   @media(min-width:620px){.halves{grid-template-columns:1fr 1fr}}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+  @media(min-width:620px){.tiles{grid-template-columns:repeat(6,1fr)}}
+  .tl{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;padding-bottom:8px}
+  .tl em{display:block;font-style:normal;background:var(--soft);color:var(--accent);font-weight:700;font-size:14px;padding:4px 0;margin-bottom:6px}
+  .tl b{display:block;font-size:14.5px;line-height:1.35;padding:0 4px;word-break:keep-all}
+  .tl small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+  .tl.off{background:transparent;border-style:dashed}
+  .tl.off em{background:none;color:var(--sub)}
+  .tl.off b{color:var(--sub);font-weight:400}
   .hcap{font-size:13px;font-weight:700;color:var(--warm);margin:0 0 4px 2px}
   .tb.mt th:first-child,.tb.mt td:first-child{width:52px;white-space:nowrap}
   .tb.mt td{padding:7px 10px}
@@ -562,11 +581,11 @@ page = f'''<!DOCTYPE html>
     <div class="box">
       <h4>종법사 법문</h4><p>종법사 법문 : 출가교화단원들을 위한 종법사 법문</p>
       <h4>교리강론</h4>
-      {half_table(['월', '주제', '작성자'], GYORI)}
+      {tiles(GYORI)}
       <h4>정기일기</h4><p>출가교화단 단원중에서 1~2편을 선정</p>
       <h4>교화대불공 <small style="font-weight:400;color:var(--sub)">(비고: 각단원들의 교화·공부 이야기)</small></h4>
       <p>매월 항단 담당순서에 의거해서 진행한다.</p>
-      {half_table(['월', '담당 항단'], DBG)}
+      {tiles(DBG)}
       <h4>공지사항</h4><p>수위단회 결의사항, 원의회 결의사항, 출가교화단 의견제출·법의문답 건, 기타 공지사항</p>
     </div>
   </section>
