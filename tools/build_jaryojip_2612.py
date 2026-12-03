@@ -591,7 +591,7 @@ page = f'''<!DOCTYPE html>
     <div class="box">
       <h4>종법사 법문</h4><p>종법사 법문 : 출가교화단원들을 위한 종법사 법문</p>
       <h4>교리강론</h4>
-      {tiles(GYORI)}
+      {half_table(['월', '주제', '작성자'], GYORI)}
       <h4>정기일기</h4><p>출가교화단 단원중에서 1~2편을 선정</p>
       <h4>교화대불공 <small style="font-weight:400;color:var(--sub)">(비고: 각단원들의 교화·공부 이야기)</small></h4>
       <p>매월 항단 담당순서에 의거해서 진행한다.</p>
