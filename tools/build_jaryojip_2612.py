@@ -263,7 +263,7 @@ SCHED = [  # 월, 일, 요일, 장소, 시간, [주요 안건]
 ROUTINE = '교화단 운영 및 활동 관련'
 def sched_card(m, d, w, pl, tm, items):
     if not d:  # 휴회
-        return (f'<div class="sc off"><div class="sd"><small>{m}월</small><b>–</b></div>'
+        return (f'<div class="sc off"><div class="sd"><em class="mo">{m}월</em><b>–</b></div>'
                 f'<div class="sb"><div class="sx">정단회 휴회</div></div></div>')
     special = [x for x in items if x != ROUTINE]
     kind = ' hi' if pl != '수위단회 회의실' else ''
@@ -273,7 +273,7 @@ def sched_card(m, d, w, pl, tm, items):
     dd = d.replace('~', '<i>~</i>')
     lis = ''.join(f'<li>{x}</li>' for x in special)
     rt = f'<div class="srt">{ROUTINE}</div>' if ROUTINE in items else ''
-    return (f'<div class="sc{kind}"><div class="sd"><small>{m}월</small><b>{dd}</b><small>{w}</small></div>'
+    return (f'<div class="sc{kind}"><div class="sd"><em class="mo">{m}월</em><b>{dd}</b><small>{w}</small></div>'
             f'<div class="sb"><div class="sp">{tag}<span>{tm}</span><span>{pl}</span></div>'
             + (f'<ul>{lis}</ul>' if lis else '') + rt + '</div></div>')
 first = [c for c in SCHED if int(c[0]) <= 6]
@@ -386,11 +386,14 @@ EXTRA_CSS = '''
   .sc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .sc.hi{border:2px solid var(--warm);background:#fffaf3}
   .sc.off{background:transparent;border-style:dashed;color:var(--sub);padding:8px 14px}
-  .sd{flex:none;width:58px;text-align:center;background:var(--soft);border-radius:10px;padding:6px 2px;line-height:1.2}
+  .sd{flex:none;width:62px;text-align:center;background:var(--soft);border-radius:10px;padding:0 0 6px;line-height:1.2;overflow:hidden}
+  .sd .mo{display:block;font-style:normal;background:var(--accent);color:#fff;font-size:16px;font-weight:700;padding:5px 0 4px;letter-spacing:.02em}
+  .sc.hi .sd .mo{background:var(--warm)}
+  .sc.off .sd .mo{background:#c9ced4}
   .sc.hi .sd{background:#fbeee0}
-  .sc.off .sd{background:none}
+  .sc.off .sd{background:var(--bg)}
   .sd small{display:block;font-size:12px;color:var(--sub);font-weight:600}
-  .sd b{display:block;font-size:22px;color:var(--accent);margin:2px 0;white-space:nowrap}
+  .sd b{display:block;font-size:22px;color:var(--accent);margin:5px 0 1px;white-space:nowrap}
   .sd b i{font-style:normal;font-size:15px}
   .sb{flex:1;min-width:0}
   .sp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14.5px;font-weight:700;color:var(--ink)}
