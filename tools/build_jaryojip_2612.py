@@ -331,7 +331,7 @@ ACC = '''<div class="tbw"><table class="tb acc">
 <tr><td rowspan="3" class="grp">원기 111년<br>순회 정단회</td><td>6월 순회 정단회 헌공금</td><td class="n"></td><td class="n">5,000,000</td></tr>
 <tr><td>거제훈련원 헌공금</td><td class="n"></td><td class="n">100,000</td></tr>
 <tr><td>앰프 출장비(거제훈련원)</td><td class="n"></td><td class="n">200,000</td></tr>
-<tr><td colspan="2">종법사님 병문안 시봉금</td><td class="n"></td><td class="n">2,000,000</td></tr>
+<tr><td colspan="2">종법사님 시봉금</td><td class="n"></td><td class="n">2,000,000</td></tr>
 <tr class="sum"><th colspan="3">합계</th><td class="n">29,011,124</td><td class="n">17,300,000</td></tr>
 <tr><th colspan="3">지출예정액</th><td class="n"></td><td class="n"></td></tr>
 <tr class="sum"><th colspan="3">잔금</th><td class="n" colspan="2">11,711,124</td></tr>
