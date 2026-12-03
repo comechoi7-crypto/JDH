@@ -221,6 +221,18 @@ def table(head, rows, cls='tb'):
     tr = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
     return f'<div class="tbw"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
+def half_table(head, rows):
+    """월별 표를 1~6월 / 7~12월 두 덩이로 나눈다(넓은 화면에선 나란히, 휴대폰에선 위아래)."""
+    def mon(m):
+        return m if m.endswith('월') else m + '월'
+    a, b = rows[:6], rows[6:]
+    def one(cap, rr):
+        rr = [(f'<b>{mon(r[0])}</b>',) + tuple(r[1:]) for r in rr]
+        th = ''.join(f'<th>{h}</th>' for h in head)
+        tr = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rr)
+        return f'<div class="half"><div class="hcap">{cap}</div><table class="tb mt"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    return '<div class="halves">' + one('1월 ~ 6월', a) + one('7월 ~ 12월', b) + '</div>'
+
 HANG = [('1', '이항1단, 이항2단, 곤항1단, 곤항2단'), ('2', '건항1단, 건항2단, 감항1단, 감항2단'),
         ('3', '간항1단, 간항2단, 진항1단, 진항2단'), ('4', '손항1단, 손항2단, 이항1단, 이항2단'),
         ('5', '곤항1단, 곤항2단, 태항1단, 태항2단'), ('6', '건항1단, 건항2단, 감항1단, 감항2단'),
@@ -307,6 +319,11 @@ EXTRA_CSS = '''
   .tb td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .tb tr.sum td,.tb tr.sum th{font-weight:700;background:var(--soft)}
   .tb small{color:var(--sub);font-size:12.5px}
+  .halves{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 4px}
+  @media(min-width:620px){.halves{grid-template-columns:1fr 1fr}}
+  .hcap{font-size:13px;font-weight:700;color:var(--warm);margin:0 0 4px 2px}
+  .tb.mt th:first-child,.tb.mt td:first-child{width:52px;white-space:nowrap}
+  .tb.mt td{padding:7px 10px}
   .acc th,.acc td{padding:7px 7px;font-size:13px;word-break:keep-all}
   .oplist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .oplist a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--ink)}
@@ -496,9 +513,9 @@ page = f'''<!DOCTYPE html>
     <div class="h5">나. 순회 정단회 운영</div>
     {table(['일시', '교 구'], [('4월 6~7일(화,수)', '제주교구 제주국제마음센터')])}
     <div class="h5">다. 항단상황보고</div>
-    {table(['월', '항 단'], [(f'<span class=c>{m}</span>', h) for m, h in HANG])}
+    {half_table(['월', '항 단'], HANG)}
     <div class="h5">라. 공부담 순서</div>
-    {table(['월', '공부담(발표)'], [(m, h) for m, h in GBD])}
+    {half_table(['월', '공부담(발표)'], GBD)}
     <p class="note2">※ 공부담 발표 단원님은 매달 정단회 일주일 전까지 원고를 수위단회사무처(<a href="mailto:wonhead@won.or.kr">wonhead@won.or.kr</a>) 혹은 최광식 교무에게 보내주시기 바랍니다.</p>
     <div class="h5">라. 정단회 일정</div>
     {sched_html}
@@ -513,11 +530,11 @@ page = f'''<!DOCTYPE html>
     <div class="box">
       <h4>종법사 법문</h4><p>종법사 법문 : 출가교화단원들을 위한 종법사 법문</p>
       <h4>교리강론</h4>
-      {table(['월', '주제', '작성자'], GYORI)}
+      {half_table(['월', '주제', '작성자'], GYORI)}
       <h4>정기일기</h4><p>출가교화단 단원중에서 1~2편을 선정</p>
       <h4>교화대불공 <small style="font-weight:400;color:var(--sub)">(비고: 각단원들의 교화·공부 이야기)</small></h4>
       <p>매월 항단 담당순서에 의거해서 진행한다.</p>
-      {table(['월', '담당 항단'], DBG)}
+      {half_table(['월', '담당 항단'], DBG)}
       <h4>공지사항</h4><p>수위단회 결의사항, 원의회 결의사항, 출가교화단 의견제출·법의문답 건, 기타 공지사항</p>
     </div>
   </section>
