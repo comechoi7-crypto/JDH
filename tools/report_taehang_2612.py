@@ -12,7 +12,7 @@ s = open(p, encoding='utf-8').read()
 reps = [
     ('    <div class="st"><b>태항 1단</b><span class="wait">접수 중</span></div>\n'
      '    <div class="st"><b>태항 2단</b><span class="wait">접수 중</span></div>\n',
-     '    <div class="st"><b>태항 1·2단</b><span class="ok">접수</span></div>\n'),
+     '    <div class="st"><b>태항 1·2단</b><span class="wait">미접수</span></div>\n'),
     ('      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">태항 1단</button>\n'
      '      <button role="tab" aria-selected="false" aria-controls="p4" id="t4">태항 2단</button>\n',
      '      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">태항 1·2단</button>\n'),
@@ -44,7 +44,7 @@ reps = [
 '''),
 ]
 s = s.replace('grid-template-columns:repeat(4,1fr);gap:8px;margin:0}', 'grid-template-columns:repeat(3,1fr);gap:8px;margin:0}', 1)
-if '태항 1·2단</b><span class="ok">' not in s:
+if '태항 1·2단</b><span class="wait">미접수' not in s:
     for a, b in reps:
         assert a in s, a[:60]
         s = s.replace(a, b, 1)
