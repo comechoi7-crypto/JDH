@@ -260,10 +260,28 @@ SCHED = [  # 월, 일, 요일, 장소, 시간, [주요 안건]
     ('11', '9', '화', '수위단회 회의실', '오전 9시', ['교화단 운영 및 활동 관련']),
     ('12', '8', '수', '수위단회 회의실', '오후 1시', ['교화단 운영 및 활동 관련', '원기 113년 출가교화단 운영계획(안) 심의', '원기 113년 정단회 운영계획(안) 심의']),
 ]
-sched_html = '<div class="sched">' + ''.join(
-    f'<div class="sc"><div class="sm"><b>{m}월</b>{f"<span>{d}일({w})</span>" if d else ""}</div>'
-    f'<div class="sb">{f"<div class=sp>{pl} · {tm}</div>" if pl else ""}<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul></div></div>'
-    for m, d, w, pl, tm, items in SCHED) + '</div>'
+ROUTINE = '교화단 운영 및 활동 관련'
+def sched_card(m, d, w, pl, tm, items):
+    if not d:  # 휴회
+        return (f'<div class="sc off"><div class="sd"><small>{m}월</small><b>–</b></div>'
+                f'<div class="sb"><div class="sx">정단회 휴회</div></div></div>')
+    special = [x for x in items if x != ROUTINE]
+    kind = ' hi' if pl != '수위단회 회의실' else ''
+    tag = ''
+    if '제주' in pl: tag = '<span class="stag">순회 정단회</span>'
+    if '총단회' in ''.join(items) and '반백년' in pl: tag = '<span class="stag">총단회</span>'
+    dd = d.replace('~', '<i>~</i>')
+    lis = ''.join(f'<li>{x}</li>' for x in special)
+    rt = f'<div class="srt">{ROUTINE}</div>' if ROUTINE in items else ''
+    return (f'<div class="sc{kind}"><div class="sd"><small>{m}월</small><b>{dd}</b><small>{w}</small></div>'
+            f'<div class="sb"><div class="sp">{tag}<span>{tm}</span><span>{pl}</span></div>'
+            + (f'<ul>{lis}</ul>' if lis else '') + rt + '</div></div>')
+first = [c for c in SCHED if int(c[0]) <= 6]
+second = [c for c in SCHED if int(c[0]) > 6]
+sched_html = ('<div class="halves">'
+              '<div><div class="hcap">1월 ~ 6월</div><div class="sched">' + ''.join(sched_card(*c) for c in first) + '</div></div>'
+              '<div><div class="hcap">7월 ~ 12월</div><div class="sched">' + ''.join(sched_card(*c) for c in second) + '</div></div>'
+              '</div>')
 
 GYORI = [('1', '일원상의 신앙', '김도천'), ('2', '일원상의 수행', '정상덕'), ('3', '일원상 서원문', '유형진'),
          ('4', '일원상 법어', '이형덕'), ('5', '게송', '양제우'), ('6', '천지은', '이귀인'),
@@ -365,12 +383,23 @@ EXTRA_CSS = '''
   .legend{font-size:13px;color:var(--sub);margin:6px 0 2px}
   .legend ins,.legend del{font-weight:600}
   .sched{display:grid;gap:8px}
-  .sc{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-  .sm{flex:none;width:68px}
-  .sm b{display:block;font-size:16px;color:var(--accent)}
-  .sm span{font-size:13px;color:var(--sub)}
-  .sb .sp{font-size:13px;color:var(--warm);font-weight:600}
-  .sb ul{margin:2px 0 0;padding-left:16px;font-size:14px}
+  .sc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .sc.hi{border:2px solid var(--warm);background:#fffaf3}
+  .sc.off{background:transparent;border-style:dashed;color:var(--sub);padding:8px 14px}
+  .sd{flex:none;width:58px;text-align:center;background:var(--soft);border-radius:10px;padding:6px 2px;line-height:1.2}
+  .sc.hi .sd{background:#fbeee0}
+  .sc.off .sd{background:none}
+  .sd small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+  .sd b{display:block;font-size:22px;color:var(--accent);margin:2px 0;white-space:nowrap}
+  .sd b i{font-style:normal;font-size:15px}
+  .sb{flex:1;min-width:0}
+  .sp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .sp span+span{font-weight:400;color:var(--sub);font-size:13.5px}
+  .stag{background:var(--warm);color:#fff!important;font-size:12px!important;font-weight:700!important;border-radius:99px;padding:1px 9px}
+  .sb ul{margin:6px 0 0;padding-left:16px;font-size:14px}
+  .sb li{margin-bottom:2px}
+  .srt{font-size:12.5px;color:var(--sub);margin-top:5px}
+  .sx{font-size:14px;padding-top:6px}
   .fig{margin:10px 0}
   .fig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in}
   .fig figcaption{font-size:12.5px;color:var(--sub);margin-top:4px;text-align:center}
