@@ -29,10 +29,11 @@ def essay_parts(paras):
     nonblank = [l for l in lines if l.strip()]
     title, by = nonblank[0].strip(), nonblank[1].strip()
     i = lines.index(next(l for l in lines if l.strip() == by)) + 1
-    body, chk, inchk = [], [], False
+    body, chk, inchk, label = [], [], False, '상시일기'
     for ln in lines[i:]:
-        if ln.strip() == '<상시일기>':
+        if ln.strip() in ('<상시일기>', '수행 기록'):
             inchk = True
+            label = ln.strip().strip('<>')
             continue
         (chk if inchk else body).append(ln)
     out, gap = [], False
@@ -43,11 +44,11 @@ def essay_parts(paras):
         out.append('<p%s>%s</p>' % (' class="gap"' if gap else '', E(ln.strip())))
         gap = False
     chk = [E(l.strip()) for l in chk if l.strip()]
-    return title, by, '\n'.join(out), '<br>'.join(chk)
+    return title, by, '\n'.join(out), '<br>'.join(chk), label
 
 ESSAYS = [  # (id, 이름, 원문키 또는 None=미제출, 작성자 표기)
     ('a1', '모경희', 'essay_mo'),
-    ('a2', '김도천', None, '감항 2단 김도천 단원'),
+    ('a2', '김도천', 'essay_kim'),
     ('a3', '정상덕', 'essay_jeong'),
     ('a4', '유형진', None, '간항 2단 유형진 단원'),
 ]
@@ -66,7 +67,7 @@ def essay_html(e):
   <p class="nosub">원고 미제출</p>
   <button class="totop" data-top="1">↑ 발표자 목록으로</button>
 </article>'''
-    title, by, body, chk = info[eid]
+    title, by, body, chk, label = info[eid]
     k = [x[0] for x in order].index(eid)
     prev = order[k - 1] if k > 0 else None
     nxt = order[k + 1] if k + 1 < len(order) else None
@@ -79,7 +80,7 @@ def essay_html(e):
   <div class="ebody">
 {body}
   </div>
-  <div class="chk"><b>[상시일기]</b><div>{chk}</div></div>
+  <div class="chk"><b>[{label}]</b><div>{chk}</div></div>
   <div class="pager">{pv}{nx}</div>
   <button class="totop" data-top="1">↑ 발표자 목록으로</button>
 </article>'''
