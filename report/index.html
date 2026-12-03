@@ -64,7 +64,7 @@
   #lb.on{display:flex}
   #lb img{max-width:100%;max-height:100%;border-radius:6px}
 
-  .status{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+  .status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
   .st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
   .st b{display:block;font-size:15px}
   .st span{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px}
@@ -75,6 +75,7 @@
   @media(min-width:560px){.tabs button{flex:1}}
   .pending{background:var(--card);border:1px dashed #c9ced4;border-radius:12px;padding:44px 20px;text-align:center;color:var(--sub)}
   .pending b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+  .pending.done{border-style:solid;border-color:var(--line);color:var(--ink);padding:32px 20px;line-height:1.8}
   .group{font-size:13px;color:var(--warm);font-weight:700;letter-spacing:.04em;margin:0 0 4px}
   .lock{display:inline-flex;align-items:center;gap:6px;cursor:pointer;vertical-align:middle}
   .lock .pill{font-size:11.5px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:99px;padding:1px 9px;white-space:nowrap}
@@ -119,9 +120,8 @@
     <h2><span class="num">2</span>접수 현황</h2>
   <div class="status">
     <div class="st"><b>건항 1단</b><span class="wait">접수 중</span></div>
-    <div class="st"><b>건항 2단</b><span class="wait">접수 중</span></div>
-    <div class="st"><b>태항 1단</b><span class="wait">접수 중</span></div>
-    <div class="st"><b>태항 2단</b><span class="wait">접수 중</span></div>
+    <div class="st"><b>건항 2단</b><span class="ok">접수</span></div>
+    <div class="st"><b>태항 1·2단</b><span class="ok">접수</span></div>
   </div>
     <p class="note">상황보고가 들어오는 대로 '접수'로 바꾸고 아래 탭에 담습니다.</p>
   </section>
@@ -131,8 +131,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" aria-controls="p1" id="t1">건항 1단</button>
       <button role="tab" aria-selected="false" aria-controls="p2" id="t2">건항 2단</button>
-      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">태항 1단</button>
-      <button role="tab" aria-selected="false" aria-controls="p4" id="t4">태항 2단</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">태항 1·2단</button>
     </div>
 
     <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
@@ -142,17 +141,12 @@
 
     <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
       <div class="group">건항</div>
-      <div class="pending"><b>건항 2단 상황보고</b>보내주시는 대로 이곳에 담아 함께 나누겠습니다.</div>
+      <div class="pending done"><b>건항 2단 상황보고</b>이번 달은 따로 실을 내용이 없습니다.<br>정단회에서 구두로 보고하실 예정입니다.</div>
     </div>
 
     <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
       <div class="group">태항</div>
-      <div class="pending"><b>태항 1단 상황보고</b>보내주시는 대로 이곳에 담아 함께 나누겠습니다.</div>
-    </div>
-
-    <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
-      <div class="group">태항</div>
-      <div class="pending"><b>태항 2단 상황보고</b>보내주시는 대로 이곳에 담아 함께 나누겠습니다.</div>
+      <div class="pending done"><b>태항 1·2단 상황보고</b>이번 달은 특이사항이 없습니다.<br>정단회에서 교구장 혁산님께서 태항 1·2단을 종합하여 발표하실 예정입니다.</div>
     </div>
   </section>
 
