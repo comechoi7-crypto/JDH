@@ -289,8 +289,8 @@ def sched_card(m, d, w, pl, tm, items):
 first = [c for c in SCHED if int(c[0]) <= 6]
 second = [c for c in SCHED if int(c[0]) > 6]
 sched_html = ('<div class="halves">'
-              '<div><div class="hcap">1월 ~ 6월</div><div class="sched">' + ''.join(sched_card(*c) for c in first) + '</div></div>'
-              '<div><div class="hcap">7월 ~ 12월</div><div class="sched">' + ''.join(sched_card(*c) for c in second) + '</div></div>'
+              '<div class="scol"><div class="hcap">1월 ~ 6월</div><div class="sched">' + ''.join(sched_card(*c) for c in first) + '</div></div>'
+              '<div class="scol"><div class="hcap">7월 ~ 12월</div><div class="sched">' + ''.join(sched_card(*c) for c in second) + '</div></div>'
               '</div>')
 
 GYORI = [('1', '일원상의 신앙', '김도천'), ('2', '일원상의 수행', '정상덕'), ('3', '일원상 서원문', '유형진'),
@@ -412,6 +412,7 @@ EXTRA_CSS = '''
   .legend{font-size:13px;color:var(--sub);margin:6px 0 2px}
   .legend ins,.legend del{font-weight:600}
   .sched{display:grid;gap:8px}
+  @media(min-width:620px){.scol{display:flex;flex-direction:column}.scol .sched{flex:1;display:flex;flex-direction:column}.scol .sc{flex:1}}
   .sc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .sc.hi{border:2px solid var(--warm);background:#fffaf3}
   .sc.off{background:transparent;border-style:dashed;color:var(--sub);padding:8px 14px}
