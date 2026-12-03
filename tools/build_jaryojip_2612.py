@@ -319,19 +319,20 @@ TOPIC = [('공부', '상시일기 점검 체계<br>마음공부 실천법'),
          ('기 타', '')]
 
 ACC = '''<div class="tbw"><table class="tb acc">
-<thead><tr><th colspan="2">내용</th><th>입금</th><th>출금</th></tr></thead>
+<colgroup><col class="k1"><col class="k2"><col><col class="cn"><col class="cn"></colgroup>
+<thead><tr><th>구분</th><th colspan="2">내용</th><th class="n">입금</th><th class="n">출금</th></tr></thead>
 <tbody>
-<tr><th>이월금</th><td>원기 111년 이월금</td><td class="n">13,403,055</td><td class="n">0</td></tr>
-<tr><th rowspan="2">수입</th><td>1월 ~ 12월 단비<br><small>단장 월 40만원, 단원 월 5만원</small></td><td class="n">12,700,000</td><td class="n">0</td></tr>
-<tr><td>이자수입</td><td class="n">8,069</td><td class="n">0</td></tr>
-<tr><th rowspan="5">지출</th><td>종법사님 유럽교구 순방 시봉금</td><td></td><td class="n">10,000,000</td></tr>
-<tr><td><small>원기 111년 순회 정단회</small><br>6월 순회 정단회 헌공금</td><td></td><td class="n">5,000,000</td></tr>
-<tr><td><small>원기 111년 순회 정단회</small><br>거제훈련원 헌공금</td><td></td><td class="n">100,000</td></tr>
-<tr><td><small>원기 111년 순회 정단회</small><br>앰프 출장비(거제훈련원)</td><td></td><td class="n">200,000</td></tr>
-<tr><td>종법사님 시봉금</td><td></td><td class="n">2,000,000</td></tr>
-<tr class="sum"><th colspan="2">합계</th><td class="n">26,111,124</td><td class="n">17,300,000</td></tr>
-<tr><th colspan="2">지출예정액</th><td></td><td></td></tr>
-<tr class="sum"><th colspan="2">잔금</th><td class="n" colspan="2">13,603,055</td></tr>
+<tr><th>이월금</th><td colspan="2">원기 111년 이월금</td><td class="n">13,403,055</td><td class="n">0</td></tr>
+<tr><th rowspan="2">수입</th><td colspan="2">1월 ~ 12월 단비<br><small>단장 월 40만원, 단원 월 5만원</small></td><td class="n">12,700,000</td><td class="n">0</td></tr>
+<tr><td colspan="2">이자수입</td><td class="n">8,069</td><td class="n">0</td></tr>
+<tr><th rowspan="5">지출</th><td colspan="2">종법사님 유럽교구 순방 시봉금</td><td class="n"></td><td class="n">10,000,000</td></tr>
+<tr><td rowspan="3" class="grp">원기 111년<br>순회 정단회</td><td>6월 순회 정단회 헌공금</td><td class="n"></td><td class="n">5,000,000</td></tr>
+<tr><td>거제훈련원 헌공금</td><td class="n"></td><td class="n">100,000</td></tr>
+<tr><td>앰프 출장비(거제훈련원)</td><td class="n"></td><td class="n">200,000</td></tr>
+<tr><td colspan="2">종법사님 시봉금</td><td class="n"></td><td class="n">2,000,000</td></tr>
+<tr class="sum"><th colspan="3">합계</th><td class="n">26,111,124</td><td class="n">17,300,000</td></tr>
+<tr><th colspan="3">지출예정액</th><td class="n"></td><td class="n"></td></tr>
+<tr class="sum"><th colspan="3">잔금</th><td class="n" colspan="2">13,603,055</td></tr>
 </tbody></table></div>'''
 
 EXTRA_CSS = '''
@@ -361,7 +362,16 @@ EXTRA_CSS = '''
   .hcap{font-size:13px;font-weight:700;color:var(--warm);margin:0 0 4px 2px}
   .tb.mt th:first-child,.tb.mt td:first-child{width:52px;white-space:nowrap}
   .tb.mt td{padding:7px 10px}
-  .acc th,.acc td{padding:7px 7px;font-size:13px;word-break:keep-all}
+  .acc{border-collapse:collapse;table-layout:fixed;border:1.5px solid #9aa6b5}
+  .acc col.k1{width:15%}.acc col.k2{width:20%}.acc col.cn{width:22%}
+  .acc th,.acc td{border:1px solid #d5dae1;padding:8px 9px;font-size:14px;word-break:keep-all;vertical-align:middle}
+  .acc thead th{text-align:center;border-bottom:1.5px solid #9aa6b5}
+  .acc thead th.n{text-align:right}
+  .acc tbody th{text-align:center;background:#f3f1ea}
+  .acc td.grp{background:#fafaf7;color:var(--sub);font-size:13px;text-align:center}
+  .acc tr.sum th,.acc tr.sum td{border-top:1.5px solid #9aa6b5}
+  .acc tr.sum th{text-align:center}
+  @media(max-width:520px){.acc th,.acc td{font-size:12.5px;padding:6px 5px}.acc col.k1{width:14%}.acc col.k2{width:19%}.acc col.cn{width:24%}}
   .oplist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .oplist a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--ink)}
   .oplist b{display:block;font-size:15px;line-height:1.45}
