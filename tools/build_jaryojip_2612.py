@@ -325,16 +325,16 @@ ACC = '''<div class="tbw"><table class="tb acc">
 <thead><tr><th>구분</th><th colspan="2">내용</th><th class="n">입금</th><th class="n">출금</th></tr></thead>
 <tbody>
 <tr><th>이월금</th><td colspan="2">원기 111년 이월금</td><td class="n">13,403,055</td><td class="n">0</td></tr>
-<tr><th rowspan="2">수입</th><td colspan="2">1월 ~ 12월 단비<br><small>단장 월 40만원, 단원 월 5만원</small></td><td class="n">12,700,000</td><td class="n">0</td></tr>
+<tr><th rowspan="2">수입</th><td colspan="2">1월 ~ 12월 단비<br><small>단장 월 40만원 (4,800,000)<br>단원 18명 월 5만원 (10,800,000)</small></td><td class="n">15,600,000</td><td class="n">0</td></tr>
 <tr><td colspan="2">이자수입</td><td class="n">8,069</td><td class="n">0</td></tr>
 <tr><th rowspan="5">지출</th><td colspan="2">종법사님 유럽교구 순방 시봉금</td><td class="n"></td><td class="n">10,000,000</td></tr>
 <tr><td rowspan="3" class="grp">원기 111년<br>순회 정단회</td><td>6월 순회 정단회 헌공금</td><td class="n"></td><td class="n">5,000,000</td></tr>
 <tr><td>거제훈련원 헌공금</td><td class="n"></td><td class="n">100,000</td></tr>
 <tr><td>앰프 출장비(거제훈련원)</td><td class="n"></td><td class="n">200,000</td></tr>
-<tr><td colspan="2">종법사님 시봉금</td><td class="n"></td><td class="n">2,000,000</td></tr>
-<tr class="sum"><th colspan="3">합계</th><td class="n">26,111,124</td><td class="n">17,300,000</td></tr>
+<tr><td colspan="2">종법사님 병문안 시봉금</td><td class="n"></td><td class="n">2,000,000</td></tr>
+<tr class="sum"><th colspan="3">합계</th><td class="n">29,011,124</td><td class="n">17,300,000</td></tr>
 <tr><th colspan="3">지출예정액</th><td class="n"></td><td class="n"></td></tr>
-<tr class="sum"><th colspan="3">잔금</th><td class="n" colspan="2">13,603,055</td></tr>
+<tr class="sum"><th colspan="3">잔금</th><td class="n" colspan="2">11,711,124</td></tr>
 </tbody></table></div>'''
 
 EXTRA_CSS = '''
