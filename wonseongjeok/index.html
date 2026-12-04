@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원성적 사정 기준의 변천</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="원성적 사정 기준의 변천과 현행 산정 방식">
+<meta property="og:description" content="원기111년 12월 정단회 보고자료 · 11월 정단회 회화에 따라 총무부 자료를 정리했습니다">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: JDH 자료집과 같은 디자인(Pretendard, #f6f5f1, 네이비, 보조색)
+   : 정단회 보고 — 차분하고 공식적, 결론 먼저
+   IDEA: 교단의 성적 환산표(장부)를 펼쳐 놓은 듯한 한 장
+   PICTURE: 공부점수 + 사업지수 = 원성적, 눈금자 위에 등위가 찍히는 계산판
+   COLOUR and TYPE: 흰 바탕·먹색, 청록 한 면, 인주색 강조 / Pretendard
+   LAYOUT: 위에 결론과 계산판, 아래로 경위→연혁→산정→쓰임→확인 중→원본 표 */
+:root{color-scheme:light;--bg:#f6f5f1;--ink:#1f2a37;--mute:#5b6573;--line:#e3e6ea;--teal:#1e3a5f;--field:#e8eef5;--seal:#a0703a;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:inherit;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:70ch}.mute{color:var(--mute)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:700;background:var(--card)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--field)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font-size:14px;color:var(--teal);font-weight:700;margin-bottom:10px}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12}
+.lede{font-size:18px}
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.5vw,28px);box-shadow:0 18px 40px -24px rgb(30 58 95/.35)}
+.calc .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.calc label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.calc select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.calc select:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.plus{font-size:28px;color:var(--mute);padding-bottom:4px}
+.res{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:18px 0 6px}
+.res .sum{font:700 clamp(34px,5vw,52px)/1 Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.res .grade{font:700 clamp(26px,3.6vw,38px)/1 Pretendard,sans-serif;color:var(--seal)}
+.ruler{position:relative;height:58px;margin:14px 0 4px}
+.ruler .bar{position:absolute;left:0;right:0;top:22px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line),var(--teal))}
+.ruler .tk{position:absolute;top:16px;width:1px;height:22px;background:var(--ink);opacity:.35}
+.ruler .rl{position:absolute;top:40px;font-size:11px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.ruler .mk{position:absolute;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--seal);border:3px solid var(--bg);box-shadow:0 2px 6px rgb(0 0 0/.3);transition:left .35s}
+.use{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.calc .row{grid-template-columns:minmax(0,1fr)}.plus{display:none}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="kick">원기111년 12월 정단회 보고자료 · 수위단회사무처</div>
+   <h1>원성적은 '공부점수 + 사업지수'의 합으로 정해집니다</h1>
+   <p class="lede">등위를 가르는 점수 구간은 원기52년 환산표부터 지금까지 바뀌지 않았습니다. 바뀐 것은 사업성적을 재는 <b>단위</b>입니다. 백미 가마에서 점·갑으로, 다시 원화 금액으로 옮겨 왔습니다.</p>
+   <p class="mute" style="font-size:14px">오른쪽 계산판에서 법위와 사업등급을 골라 보시면 현행 환산표와 같은 결과가 나옵니다.</p>
+  </div>
+  <div class="calc" aria-live="polite">
+   <div class="row">
+    <div><label for="gp">공부성적(법위)</label><select id="gp"></select></div>
+    <div class="plus">+</div>
+    <div><label for="sp">사업성적(사업등급)</label><select id="sp"></select></div>
+   </div>
+   <div class="res"><span class="sum" id="sum">0</span><span class="grade" id="grade">-</span></div>
+   <div class="ruler" id="ruler"><div class="bar"></div></div>
+   <p class="use" id="use"></p>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(5vw,16px)}
+.nav a{flex:none;padding:14px 12px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}.nav a:hover{color:var(--teal)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav scroll" aria-label="목차"><a href="#gyeongwi">경위</a><a href="#yeonhyeok">연혁</a><a href="#sanjeong">현행 산정</a><a href="#ssuim">쓰임</a><a href="#gijunaek">기준액</a><a href="#hwagin">확인 중</a><a href="#pyo">원본 환산표</a></nav>
+
+<style>
+.flow{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flow li{background:var(--card);border-radius:12px;padding:16px 18px}
+.flow b{display:block;font-size:13px;color:var(--teal);margin-bottom:4px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="gyeongwi"><div class="wrap">
+ <h2>이 자료를 준비하게 된 경위</h2>
+ <p>원기111년 11월 정단회에서 신분검사를 안내하던 중, 수지대조 항목의 기준을 두고 회화가 있었습니다. 사무처는 수지대조 항목을 사업성적 사정 기준의 배율을 적용해 현실에 맞게 조정했다고 설명드렸습니다. 이에 일산 김선명 단원께서 수지대조의 바탕이 되는 원성적 사정 기준이 초기 규약에서 오늘에 이르기까지 어떻게 변해 왔는지 정확히 알 필요가 있다는 의견을 주셨습니다. 정단원들도 원성적이 공부성적과 사업성적으로 산정된다는 정도만 알 뿐, 기준의 변천과 산정 단위는 잘 모른다는 데 공감하셨습니다.</p>
+ <ol class="flow">
+  <li><b>11월 10일(화)</b>정단회 회화 — 김선명 단원 의견 제시, 정단원 공감</li>
+  <li><b>11월 10일</b>총단장 명의로 총무부에 논의 내용을 공유하고 관련 자료를 부탁</li>
+  <li><b>12월 4일</b>총무부에서 「원성적 사정 기준의 연혁과 현행 산정 기준」 보고서 회신</li>
+  <li><b>12월 정단회</b>사무처가 내용을 정리하고 교헌·교사·예전과 대조해 보고</li>
+ </ol>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--teal)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl li.key::before{background:var(--seal);border-color:var(--seal)}
+.tl .d{font-weight:700;font-variant-numeric:tabular-nums}
+.tl .src{display:block;font-size:13px;color:var(--mute)}
+.era{font:700 14px/1 Pretendard,sans-serif;color:var(--teal);margin:26px 0 10px}
+</style>
+<section class="band" id="yeonhyeok" style="background:var(--card)"><div class="wrap">
+ <h2>연혁 — 원리는 처음부터, 단위는 시대마다</h2>
+ <p>원기10년 사업고시법에 이미 지금 구조의 뼈대가 있습니다. 공부 등급을 액수로 환산해 사업 등급 액수와 아울러 성적 총계를 내는 방식, 한 등급 내려갈 때마다 기준을 반으로 줄이는 방식이 그것입니다. 현행 사업점수가 정5등 10점, 정4등 20점, 정3등 40점처럼 정등급마다 두 배가 되는 것도 이 원칙을 이은 것으로 보입니다.</p>
+ <div class="era">교단 초기</div>
+ <ol class="tl" id="tl1"></ol>
+ <div class="era">교규 시대</div>
+ <ol class="tl" id="tl2"></ol>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--field);border-radius:12px;padding:16px 18px;margin-top:18px}
+.cuts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.cuts li{background:var(--card);border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.cuts b{color:var(--teal)}
+</style>
+<section class="band" id="sanjeong"><div class="wrap">
+ <h2>현행 산정 방식 (원기106.1.1 적용 환산표, 규정 107.9.6 개정본)</h2>
+ <p>원성적 점수는 <b>공부점수 + 사업지수</b>입니다. 그 합이 어느 구간에 드느냐로 원성적 등위가 정해집니다.</p>
+ <ul class="cuts" id="cuts"></ul>
+ <p class="mute" style="font-size:14px;margin-top:8px">60점 미만은 등외입니다. 환산표 상단에는 '준5등 50점'이 있지만, 실제 표 안에 준5등이 나오는 칸은 없습니다.</p>
+ <div class="grid2" style="margin-top:26px">
+  <div>
+   <h3>공부점수</h3>
+   <table><thead><tr><th>법위</th><th class="n">점수</th></tr></thead><tbody id="tGp"></tbody></table>
+  </div>
+  <div>
+   <h3>사업지수와 사정 기준 <span class="mute" style="font-size:14px;font-weight:400">(1점 = 150만원)</span></h3>
+   <div class="scroll"><table><thead><tr><th>사업등급</th><th class="n">지수</th><th class="n">출가 근무</th><th class="n">희사(점)</th><th class="n">금액</th></tr></thead><tbody id="tSp"></tbody></table></div>
+  </div>
+ </div>
+ <div class="note">
+  <h3>출가 단원에게 해당되는 점</h3>
+  <p style="margin:0">전무출신의 사업성적은 희사액이 아니라 <b>근무연수</b>(근무평정으로 계산한 실무 연수)로 사정합니다. 근무연수로 오를 수 있는 사업등급은 정특등 2호(47년, 지수 130)까지입니다. 그 위로는 희사 또는 사정위원회가 인증한 사업 실적이 있어야 합니다. 근무평정은 특 110%, 갑 100%, 을 90%이며, 용금만 받는 경우 20%를 가산합니다(제10조). 사정은 3년마다 하고 열반인은 수시로 할 수 있습니다(제3조).</p>
+ </div>
+</div></section>
+
+<style>
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.uses div{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.uses h3{color:var(--teal)}
+@media(max-width:860px){.uses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ssuim" style="background:var(--card)"><div class="wrap">
+ <h2>원성적은 어디에 쓰이는가</h2>
+ <p>원성적은 교도의 공부와 사업을 아울러 기리는 기준입니다. 교헌과 예전, 현행 환산표에서 확인되는 쓰임은 다음과 같습니다.</p>
+ <div class="uses">
+  <div><h3>법훈</h3><p style="margin:0">원성적 특등인 전무출신은 <b>대봉도</b>, 거진출진은 <b>대호법</b>이라 합니다. <span class="mute">(교헌 제23조)</span></p></div>
+  <div><h3>장례</h3><p style="margin:0">특등은 교회 전체장, 1·2등은 교회 연합장, 3·4·5등은 교당장으로 모십니다. <span class="mute">(예전 교례편 제11장 제3절)</span></p></div>
+  <div><h3>거진출진 좌위</h3><p style="margin:0">정5~준4등 5좌위, 정4~준3등 4좌위, 정3~준2등 3좌위, 정2~준1등 2좌위, 정1~준특등 1좌위, 정특등은 법훈자입니다. <span class="mute">(106.1.1 환산표 하단)</span></p></div>
+ </div>
+ <p class="mute" style="font-size:14px;margin-top:14px">원기12년 유공인 대우법에서 이미 성적 등급에 따라 봉양·상장·기념하는 법을 정했고, 원기49년 교헌 개정 때 법훈 제도와 원성적 제도가 조문화되었습니다(원불교 교사).</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps div{padding:14px 16px;border-right:1px solid var(--line)}.steps div:last-child{border:0}
+.steps b{display:block;font:700 22px/1.2 Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.steps span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div{border-bottom:1px solid var(--line)}}
+</style>
+<section class="band" id="gijunaek"><div class="wrap">
+ <h2>단위와 기준액</h2>
+ <p>정3등을 예로 들면, 같은 자리가 시대마다 다른 단위로 적혀 왔습니다. 가마와 점의 관계(1점 = 4가마)는 규정 문장이 아니라 두 표의 숫자를 맞춰 본 결과입니다.</p>
+ <div class="steps">
+  <div><b>160가마</b><span>원기52년 환산표</span></div>
+  <div><b>40점</b><span>원기80년 환산표</span></div>
+  <div><b>400갑</b><span>1점 = 10갑</span></div>
+  <div><b>6,000만원</b><span>1갑 15만원(원기106~)</span></div>
+ </div>
+ <div class="grid2">
+  <div>
+   <h3>1갑 기준액의 변동</h3>
+   <table><thead><tr><th>시기</th><th class="n">1갑</th></tr></thead><tbody id="tGap"></tbody></table>
+  </div>
+  <div>
+   <p>규정(제16조)은 중앙 사업성적 사정위원회가 전년도 기준액에 물가상승률을 가감해 매년 제시하도록 합니다. 실제로는 4~9년 간격으로 조정되어 왔습니다.</p>
+   <p>기준액은 물가만이 아니라 여러 사정을 함께 살펴 정해 온 것으로 보입니다. 각 조정 때 무엇을 고려했는지는 사정위원회 회의록에서 확인하고 있습니다.</p>
+   <p class="mute" style="font-size:14px">최초 기준액 1점 100만원(1갑 10만원)은 원기80.6.30 전면개정 제16조②항으로 정해졌으나, 그렇게 정한 이유는 아직 자료로 확인되지 않았습니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.chk div{background:var(--bg);border-radius:12px;padding:16px 18px;border-left:4px solid var(--seal)}
+.chk h3{font-size:17px}.chk p{margin:0;font-size:15px}
+@media(max-width:760px){.chk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hwagin" style="background:var(--field)"><div class="wrap">
+ <h2>추가로 확인하고 있는 사항</h2>
+ <p>받은 자료를 교헌·교사·예전과 대조하면서 더 살펴야 할 점이 보였습니다. 확인되는 대로 다음 정단회에 이어서 보고드리겠습니다.</p>
+ <div class="chk" id="chk"></div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.gal figure{margin:0}.gal img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;background:#fff}
+.gal figcaption{font-size:14px;margin-top:8px}.gal figcaption b{display:block}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}}
+footer{font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="pyo"><div class="wrap">
+ <h2>원본 환산표 4종</h2>
+ <p>총무부가 보내 준 환산표 이미지입니다. 누르면 원본 크기로 볼 수 있습니다.</p>
+ <div class="gal">
+  <figure><a href="t1.jpg"><img src="t1.jpg" alt="원기52년 원성적 환산표 활자본"></a><figcaption><b>① 원기52.10.18 교도사업성적사정규정 계산표(활자본)</b>사업성적 단위는 백미 가마. 점수 10~200, 20~20,480가마.</figcaption></figure>
+  <figure><a href="t2.jpg"><img src="t2.jpg" alt="필사 원성적 환산표"></a><figcaption><b>② 필사 환산표(작성 시기 미확인)</b>가마 수가 활자본의 정확히 2배. 시행 여부 확인 중.</figcaption></figure>
+  <figure><a href="t3.jpg"><img src="t3.jpg" alt="원기80년 원성적 환산표"></a><figcaption><b>③ 원기80.3.31 제정 환산표(1점 = 10갑 = 100만원)</b>상단 '원성적 점수' 줄은 오기로 보임(하단 표와 원성적사정규정이 정본).</figcaption></figure>
+  <figure><a href="t4.jpg"><img src="t4.jpg" alt="원기106년 적용 원성적 환산표"></a><figcaption><b>④ 원기106.1.1 적용 환산표(1점 = 10갑 = 150만원)</b>현행. 사업점수 아래 원화 금액 행 추가.</figcaption></figure>
+ </div>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+ <p style="margin:0">근거: 총무부 「원성적 사정 기준의 연혁과 현행 산정 기준」(원기111.12.4), 교도사업성적사정규정(교규 제272호, 107.9.6 개정본), 원성적사정규정(80.4.30), 원성적 환산표 판본, 원불교 교헌 제3장, 원불교 교사 2편 2장 2절·3편 3장 1절, 예전 교례편 제11장 제3절.<br>정리: 수위단회사무처 · 원기111년 12월</p>
+</div></footer>
+
+<script>
+{
+const GP=[["보통급",0],["예비특신급",30],["특신급",40],["예비법마상전급",50],["법마상전급",60],["예비법강항마위",70],["법강항마위",80],["예비출가위",90],["출가위",100],["예비대각여래위",110],["대각여래위",120]];
+// [사업등급, 지수, 전무출신 근무, 희사(점)]
+const SP=[["등외",0,"",""],["준5등",10,"1년","5"],["정5등",20,"2년","10"],["준4등",30,"3년","15"],["정4등",40,"4년","20"],["준3등",50,"5년 6월","30"],["정3등",60,"7년","40"],["준2등",70,"9년 6월","60"],["정2등",80,"12년","80"],["준1등",90,"15년 6월","120"],["정1등",100,"19년","160"],["준특등",110,"26년","240"],["정특등 1호",120,"33년","320"],["정특등 2호",130,"47년","480"],["정특등 3호",140,"-","640"],["정특등 4호",150,"-","960"],["정특등 5호",160,"-","1,280"],["정특등 6호",170,"-","1,980"],["정특등 7호",180,"-","2,560"],["정특등 8호",190,"-","3,840"],["정특등 9호",200,"-","5,160"]];
+const CUT=[[60,"정5등"],[70,"준4등"],[90,"정4등"],[100,"준3등"],[120,"정3등"],[140,"준2등"],[160,"정2등"],[180,"준1등"],[200,"정1등"],[220,"준특등"],[240,"정특등"]];
+const ZW={"정5등":"거진출진 5좌위 · 교당장","준4등":"거진출진 5좌위 · 교당장","정4등":"거진출진 4좌위 · 교당장","준3등":"거진출진 4좌위 · 교당장","정3등":"거진출진 3좌위 · 교당장","준2등":"거진출진 3좌위 · 교당장","정2등":"거진출진 2좌위 · 교회 연합장","준1등":"거진출진 2좌위 · 교회 연합장","정1등":"거진출진 1좌위 · 교회 연합장","준특등":"거진출진 1좌위","정특등":"법훈 대상(대봉도·대호법) · 교회 전체장"};
+const grade=s=>{let g="등외";for(const[c,n]of CUT)if(s>=c)g=n;return g};
+const won=p=>(parseFloat(p.replace(/,/g,''))*1500000).toLocaleString('ko-KR');
+const $=id=>document.getElementById(id);
+$('gp').innerHTML=GP.map(([n,v],i)=>`<option value="${v}"${i==6?' selected':''}>${n} (${v})</option>`).join('');
+$('sp').innerHTML=SP.map(([n,v],i)=>`<option value="${v}"${i==16?' selected':''}>${n} (${v})</option>`).join('');
+const MAX=320,r=$('ruler');
+r.insertAdjacentHTML('beforeend',CUT.map(([c,n])=>`<i class="tk" style="left:${c/MAX*100}%"></i>${n[0]=="정"?`<span class="rl" style="left:${c/MAX*100}%">${n.replace('등','')}</span>`:""}`).join('')+'<i class="mk" id="mk"></i>');
+const upd=()=>{const s=+$('gp').value+ +$('sp').value,g=grade(s);$('sum').textContent=`${$('gp').value} + ${$('sp').value} = ${s}`;$('grade').textContent=g;$('mk').style.left=Math.min(s,MAX)/MAX*100+'%';$('use').textContent=ZW[g]?`쓰임: ${ZW[g]}`:'60점 미만은 등외입니다.'};
+$('gp').onchange=$('sp').onchange=upd;upd();
+$('cuts').innerHTML=CUT.map(([c,n])=>`<li><b>${n}</b> ${c}점${n=="정특등"?" 이상":""}</li>`).join('');
+$('tGp').innerHTML=GP.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('');
+$('tSp').innerHTML=SP.slice(1).map(([n,v,y,h])=>`<tr><td>${n}</td><td class="n">${v}</td><td class="n">${y}</td><td class="n">${h}</td><td class="n">${won(h)}원</td></tr>`).join('');
+const GAP=[["원기80~84","10만원"],["원기85~","11만원"],["원기94~","12만원"],["원기98~","13만원"],["원기106~","15만원"],["원기111.5.7","17만원 안 유안"]];
+$('tGap').innerHTML=GAP.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+const T1=[["원기10년(1925)","학위등급법·사업고시법 발표","공부 6급과 예비부. 사업 등급은 창립 제1회 1등(4천원 이상)을 기준으로 2회는 그 배, 3회는 또 그 배, 아래 등수는 한 등마다 반액. 공부 등급 환산액과 사업 등급 액수를 아울러 성적 총계를 냄. 전무출신 실무도 사업액으로 환산해 편입.","원불교 교사 2편 2장 2절",1],["원기12년(1927)","유공인 대우법","성적 등급에 따라 봉양·상장·기념하는 법을 정함.","원불교 교사 2편 2장 2절"],["원기49년(1964)","교헌 개정","법훈 제도와 원성적 제도가 교헌에 조문화됨. 현행 교헌 제22조: 원성적은 법위등급과 사업등급을 합하여 정함.","원불교 교사 3편 3장 1절, 교헌 제22조",1]];
+const T2=[["원기52.10.18","교도사업성적사정규정 제정(교규 제21호)","사정액을 백미 가마로 환산. 점수 10~200, 20~20,480가마. 공부와 사업을 합해 원성적 산출.","총무부 보고서",1],["연도 미상","필사 환산표","점수는 같고 가마 수만 정확히 2배. 작성 시기·시행 여부 미확인.","총무부 보고서"],["원기80.3.31","원성적 환산표 제정","사업성적을 점 단위로 바꿈(정5등 10점 ~ 정특등 9호 5,160점). 1점 = 10갑.","총무부 보고서",1],["원기80.4.30","원성적사정규정 제정(교규 제109호)","원성적 등위 점수 규정(정5등 60점 ~ 정특등 240점 이상).","총무부 보고서"],["원기80.6.30","교도사업성적사정규정 전면개정(교규 제112호)","최초 기준액 1점 = 100만원. 이후 매년 물가상승률을 가감해 사정위원회가 제시.","총무부 보고서 · 제16조"],["원기106.1.1","환산표 적용본","1점 = 150만원(1갑 15만원). 점수 아래 원화 금액 행 추가.","총무부 보고서"],["원기107.9.6","교도사업성적사정규정 개정(교규 제272호)","현행 규정.","총무부 보고서"],["원기111.5.7","사업성적 사정위원회","1갑 17만원 상향안 유안.","총무부 보고서"]];
+const tl=a=>a.map(([d,t,x,s,k])=>`<li${k?' class="key"':''}><span class="d">${d}</span> · <b>${t}</b><br>${x}<span class="src">${s}</span></li>`).join('');
+$('tl1').innerHTML=tl(T1);$('tl2').innerHTML=tl(T2);
+const CHK=[["정특등 6호·9호 점수","정특등 호수는 한 칸 건너 두 배가 되는 규칙을 따르는데, 6호(1,980점)와 9호(5,160점)만 벗어납니다. 규칙대로면 1,920점·5,120점이며 원기52년 가마 수를 4로 나눈 값과도 일치합니다. 옮겨 적는 과정의 오기인지 원본 규정으로 확인하고 있습니다."],["전무출신 근무연수 기준의 변천","출가 단원에게 실제로 적용되는 기준입니다. 초기에는 실무를 사업액으로 환산했고 지금은 연수로 정합니다. 언제 어떻게 지금의 연수 기준(정특등 2호 47년 등)이 되었는지 판본별 규정을 찾고 있습니다."],["원기52~80년 사이의 개정과 필사본","교규 제21호에서 제109·112호까지 28년의 개정 이력, 그리고 가마 수가 2배인 필사 환산표의 시점과 시행 여부입니다. 최초 기준액 1점 100만원이 어떻게 정해졌는지 푸는 단서가 될 수 있습니다."],["기준액 조정 경위","원기85·94·98·106년 조정과 111년 유안이 어느 회의에서 어떤 사정을 살펴 결정되었는지, 현재 적용 금액은 얼마인지입니다."],["근무평정 기준의 변천","특·갑·을 비율과 '용금만 받으면 20% 가산' 조항이 언제 생겼고 어떤 취지인지입니다."],["초기 공부성적 환산액","원기10년 사업고시법의 '공부 등급을 환산한 액수'가 얼마였는지, 지금의 법위 점수(30~120점)와 어떻게 이어지는지입니다."]];
+$('chk').innerHTML=CHK.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
