@@ -1068,43 +1068,47 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s)
 function fallback(){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}a.remove();}});})();
 </script>
 <style>
+  /* 절부합절(목차 다음)·절부분급(맨 끝 안내 다음) 모션그래픽 */
+  .jbblk{margin:34px 0 8px;text-align:center}
+  .jbblk video{display:block;width:min(100%,440px);height:auto;margin:0 auto;border-radius:14px;background:var(--bg)}
+  .jbblk .jt{margin-top:10px;font-size:18px;font-weight:700;color:var(--accent);letter-spacing:.14em}
+  .jbblk .js{font-size:14px;color:var(--sub);margin-top:2px}
+  .jbblk .jr{margin-top:10px;font:inherit;font-size:13px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
   .order li button.jb{all:unset;cursor:pointer;color:var(--accent);font-weight:600}
   .order li button.jb::after{content:" ▶";font-size:.75em;color:var(--warm)}
   .order li button.jb:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-  #jbov{position:fixed;inset:0;z-index:50;background:#f3f1ec;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;opacity:0;transition:opacity .35s ease}
-  #jbov.on{display:flex}
-  #jbov.show{opacity:1}
-  #jbov video{width:min(86vw,72vh,620px);height:auto;border-radius:12px;background:#f3f1ec}
-  #jbov .jt{font-size:19px;font-weight:700;color:var(--accent);letter-spacing:.12em}
-  #jbov .js{font-size:14px;color:var(--sub)}
-  #jbov .jx{position:absolute;top:14px;right:16px;font:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--ink)}
 </style>
-<div id="jbov" role="dialog" aria-modal="true" aria-label="절부 모션">
-  <button type="button" class="jx">닫기 ✕</button>
-  <video muted playsinline preload="none"></video>
-  <div class="jt"></div><div class="js"></div>
-</div>
 <script>
-  /* 회순 '절부합절'·'절부분급'을 누르면 모션그래픽을 한 번 보여 줌 (영상은 /JDH/assets/에 한 벌만 둠) */
+  /* 영상은 /JDH/assets/에 한 벌만 두고, 달마다 자료집에 같은 자리로 끼워 넣음 */
   (function(){
-    const V={'절부합절':['/JDH/assets/jeolbu-hapjeol.mp4','‘서원을 이루어 주소서’를 함께 부르며'],
-             '절부분급':['/JDH/assets/jeolbu-bungeup.mp4','‘원하옵니다’를 함께 부르며']};
-    const ov=document.getElementById('jbov'), vd=ov.querySelector('video');
-    document.querySelectorAll('.order li').forEach(li=>{
-      const k=li.textContent.trim(); if(!V[k]) return;
-      li.innerHTML='<button type="button" class="jb">'+k+'</button>';
-      li.querySelector('button').addEventListener('click',()=>open(k));
+    const V=[
+      {k:'절부합절',id:'jb-hap',src:'/JDH/assets/jeolbu-hapjeol.mp4',sub:'‘서원을 이루어 주소서’를 함께 부르며',before:'#s1'},
+      {k:'절부분급',id:'jb-bun',src:'/JDH/assets/jeolbu-bungeup.mp4',sub:'‘원하옵니다’를 함께 부르며',before:'#fb'}
+    ];
+    V.forEach(o=>{
+      const at=document.querySelector(o.before); if(!at) return;
+      const b=document.createElement('section'); b.className='jbblk'; b.id=o.id;
+      b.innerHTML='<video muted playsinline preload="auto" src="'+o.src+'" aria-label="'+o.k+' 모션"></video>'+
+        '<div class="jt">'+o.k+'</div><div class="js">'+o.sub+'</div><button type="button" class="jr">↻ 다시 보기</button>';
+      at.parentNode.insertBefore(b,at);
+      const v=b.querySelector('video'); o.v=v;
+      const play=()=>{ try{v.currentTime=0;}catch(e){} const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+      o.play=play;
+      b.querySelector('.jr').addEventListener('click',play);
+      if('IntersectionObserver' in window){
+        let done=false;
+        new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!done){ done=true; play(); } }),{threshold:.6}).observe(v);
+      }
     });
-    let tm;
-    function open(k){
-      ov.querySelector('.jt').textContent=k; ov.querySelector('.js').textContent=V[k][1];
-      vd.src=V[k][0]; ov.classList.add('on'); requestAnimationFrame(()=>ov.classList.add('show'));
-      vd.currentTime=0; const p=vd.play(); if(p&&p.catch) p.catch(()=>{});
-    }
-    function close(){ ov.classList.remove('show'); clearTimeout(tm); tm=setTimeout(()=>{ov.classList.remove('on');vd.pause();},350); }
-    vd.addEventListener('ended',()=>{ tm=setTimeout(close,900); });
-    ov.addEventListener('click',close);
-    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ov.classList.contains('on')) close(); });
+    /* 회순의 '절부합절'·'절부분급' → 해당 자리로 이동해 재생 */
+    document.querySelectorAll('.order li').forEach(li=>{
+      const o=V.find(x=>x.k===li.textContent.trim()); if(!o||!o.v) return;
+      li.innerHTML='<button type="button" class="jb">'+o.k+'</button>';
+      li.querySelector('button').addEventListener('click',()=>{
+        document.getElementById(o.id).scrollIntoView({behavior:'smooth',block:'center'});
+        setTimeout(o.play,450);
+      });
+    });
   })();
 </script>
 
