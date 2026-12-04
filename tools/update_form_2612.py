@@ -14,7 +14,7 @@ TOPICS = '''    <ul class="topics">
       <li><b>단원 소식</b><span>단원들의 근황과 경조사</span></li>
     </ul>'''
 
-FORM = '''<pre class="form" id="formText">[12월 정단회 상황보고] ○항 ○단 (보고: ○○○)
+FORM = '''<pre class="form" id="formText">[12월 정단회 상황보고] ○항 ○단
 
 ■ 단회 운영과 공부
  (항단회·각단회, 회화 주제, 상시일기 점검, 문답·감정·해오)
