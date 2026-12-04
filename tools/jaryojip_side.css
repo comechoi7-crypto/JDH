@@ -2,12 +2,12 @@
   /* ── 왼쪽 따라다니는 목차 (PC: 고정 사이드바 / 휴대폰: 목차 버튼 → 서랍) ── */
   #side{position:fixed;z-index:8;background:var(--card);border:1px solid var(--line);overflow-y:auto;font-size:14px;line-height:1.45;scrollbar-width:thin}
   #side .st{font-size:12.5px;font-weight:700;color:var(--warm);letter-spacing:.06em;padding:0 4px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-  #side a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px}
+  #side a{display:block;color:var(--ink);text-decoration:none;padding:5px 7px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #side a:hover{background:var(--soft)}
   #side .g{margin:2px 0}
   #side a.mh{font-weight:700;color:var(--accent)}
-  #side .subs{padding-left:10px;border-left:2px solid var(--line);margin:2px 0 6px 10px}
-  #side .subs a{font-size:13.5px;color:var(--sub)}
+  #side .subs{padding-left:6px;border-left:2px solid var(--line);margin:2px 0 6px 8px}
+  #side .subs a{font-size:13.5px;color:var(--sub);letter-spacing:-.02em;padding-left:5px;padding-right:5px}
   #side .subs .nm{text-decoration:none;cursor:pointer}
   #side .subs .nm:hover{color:var(--accent);text-decoration:underline}
   #side a.on{background:var(--accent);color:#fff}
@@ -17,7 +17,7 @@
   #side .lone{font-weight:600}
   #side-btn,#side-dim{display:none}
   @media(min-width:1120px){
-    #side{top:24px;left:max(16px,calc(50% - 380px - 266px));width:240px;max-height:calc(100vh - 48px);border-radius:12px;padding:14px 10px}
+    #side{--sw:clamp(240px,calc(50vw - 380px),290px);top:24px;left:max(12px,calc(50% - 388px - var(--sw)));width:var(--sw);max-height:calc(100vh - 48px);border-radius:12px;padding:14px 8px}
     nav.toc{display:none}
     section,h3.sub{scroll-margin-top:20px}
   }

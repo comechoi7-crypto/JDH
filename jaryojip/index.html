@@ -154,12 +154,12 @@
   /* ── 왼쪽 따라다니는 목차 (PC: 고정 사이드바 / 휴대폰: 목차 버튼 → 서랍) ── */
   #side{position:fixed;z-index:8;background:var(--card);border:1px solid var(--line);overflow-y:auto;font-size:14px;line-height:1.45;scrollbar-width:thin}
   #side .st{font-size:12.5px;font-weight:700;color:var(--warm);letter-spacing:.06em;padding:0 4px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-  #side a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px}
+  #side a{display:block;color:var(--ink);text-decoration:none;padding:5px 7px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #side a:hover{background:var(--soft)}
   #side .g{margin:2px 0}
   #side a.mh{font-weight:700;color:var(--accent)}
-  #side .subs{padding-left:10px;border-left:2px solid var(--line);margin:2px 0 6px 10px}
-  #side .subs a{font-size:13.5px;color:var(--sub)}
+  #side .subs{padding-left:6px;border-left:2px solid var(--line);margin:2px 0 6px 8px}
+  #side .subs a{font-size:13.5px;color:var(--sub);letter-spacing:-.02em;padding-left:5px;padding-right:5px}
   #side .subs .nm{text-decoration:none;cursor:pointer}
   #side .subs .nm:hover{color:var(--accent);text-decoration:underline}
   #side a.on{background:var(--accent);color:#fff}
@@ -169,7 +169,7 @@
   #side .lone{font-weight:600}
   #side-btn,#side-dim{display:none}
   @media(min-width:1120px){
-    #side{top:24px;left:max(16px,calc(50% - 380px - 266px));width:240px;max-height:calc(100vh - 48px);border-radius:12px;padding:14px 10px}
+    #side{--sw:clamp(240px,calc(50vw - 380px),290px);top:24px;left:max(12px,calc(50% - 388px - var(--sw)));width:var(--sw);max-height:calc(100vh - 48px);border-radius:12px;padding:14px 8px}
     nav.toc{display:none}
     section,h3.sub{scroll-margin-top:20px}
   }
@@ -330,6 +330,7 @@
     <img src="emblem.png" alt="출가교화단 단 표지">
     <dl class="meta"><dt>일 시</dt><dd>111. 12. 9(수) 오후 1시</dd><dt>장 소</dt><dd>수위단회 회의실</dd></dl>
   </header>
+  <p style="text-align:center;margin:14px 0 0;font-size:14px"><a href="../moeum/" style="color:var(--accent);font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;display:inline-block">📚 정단회 자료집 모아보기</a></p>
 
   <nav class="toc" aria-label="목차">
     <a href="#order">회순</a><a href="#s1">Ⅰ. 항단별 상황보고</a><a href="#s2">Ⅱ. 문답·감정·해오</a><a href="#s3">Ⅲ. 의견제출안 처리</a><a href="#s4">Ⅳ. 안건 협의</a><a href="#s5">Ⅴ. 기타</a><a href="#fb">의견 남기기</a>
@@ -441,7 +442,7 @@
 <p>시절인연을 따라 새롭게 만나는 인연과 간(間)을 맞추어 가는 것도 모두 숙업의 인연이겠지요.</p>
 <p>그러나 일원대도 회상에서 만난 지중한 법의 인연이기에 우리의 마음의 순례는 앞으로도 계속 이어지게 되겠지요.</p>
   </div>
-  <div class="chk"><b>[수행 기록]</b><div>유무념: 좌선, 개인 정진 기도(25일)<br>계문: 타인과 삼독심(다수)<br>저녁 염불 수행(20일)</div></div>
+  <div class="chk"><b>[상시일기]</b><div>유무념: 좌선, 개인 정진 기도(25일)<br>계문: 타인과 삼독심(다수)<br>저녁 염불 수행(20일)</div></div>
   <div class="pager"><button class="pg prev" data-go="a1"><small>‹ 이전 글</small><b>모경희</b></button><button class="pg next" data-go="a3"><small>다음 글 ›</small><b>정상덕 · 잔디에 단풍 들다</b></button></div>
   <button class="totop" data-top="1">↑ 발표자 목록으로</button>
 </article>
@@ -707,15 +708,15 @@
 <p class="pl2">1) 단회를 매월 실시하되 지리적 여건상 모여서 진행하기 어려운 때에는 전 단원에게 개인활동 상황을 WonTIS에 등록하도록 하여 단장이 점검한다.</p>
 <p class="pl2">2) 매년 2월에는 교화단 운영목표, 계획 등을 등록한다.</p>
 <p class="pl2">3) 단원들은 상시일기 제출여부를 WonTIS에 등록하고, 정기일기는 자율적으로 등록한다.</p>
-<p class="pl1">마. 항단훈련단회</p>
-<p class="pl2">1) 항단훈련단회는 격년으로 시행한다.</p>
-<p class="pl2">2) 항단훈련단회에서는 다음 사항을 중점적으로 추진한다.</p>
-<p class="pl3">가) 수위단 중앙은 항단훈련단회에 함께하여 총단장의 경륜과 출가교화단 운영 방향을 전달한다.</p>
-<p class="pl3">나) 항단장 주관으로 출가교화단 회순에 따라 진행하며, 항단 운영 현황과 각단 지도·관리 상황을 점검한다.</p>
-<p class="pl3">다) 공부·교화·친애·창의를 중심으로 항단 및 각단의 실천 사례와 공부담을 공유한다.</p>
-<p class="pl3">라) 각단 활동을 돌아보고, 평가·시상과 연계하여 다음 교화단 운영의 기반을 마련한다.</p>
-<p class="pl3">마) 정단회(1~2월)에서 당해 연도 항단훈련단회의 운영계획과 중점 점검사항을 확정한다.</p>
-<p class="pl2">3) 훈련단회 운영을 위한 기초자료 준비는 수위단회사무처에서 지원한다.</p>
+<p class="pl1"><ins>마. 항단훈련단회</ins></p>
+<p class="pl2"><ins>1) 항단훈련단회는 격년으로 시행한다.</ins></p>
+<p class="pl2"><ins>2) 항단훈련단회에서는 다음 사항을 중점적으로 추진한다.</ins></p>
+<p class="pl3"><ins>가) 수위단 중앙은 항단훈련단회에 함께하여 총단장의 경륜과 출가교화단 운영 방향을 전달한다.</ins></p>
+<p class="pl3"><ins>나) 항단장 주관으로 출가교화단 회순에 따라 진행하며, 항단 운영 현황과 각단 지도·관리 상황을 점검한다.</ins></p>
+<p class="pl3"><ins>다) 공부·교화·친애·창의를 중심으로 항단 및 각단의 실천 사례와 공부담을 공유한다.</ins></p>
+<p class="pl3"><ins>라) 각단 활동을 돌아보고, 평가·시상과 연계하여 다음 교화단 운영의 기반을 마련한다.</ins></p>
+<p class="pl3"><ins>마) 정단회(1~2월)에서 당해 연도 항단훈련단회의 운영계획과 중점 점검사항을 확정한다.</ins></p>
+<p class="pl2"><ins>3) 훈련단회 운영을 위한 기초자료 준비는 수위단회사무처에서 지원한다.</ins></p>
 <p class="pl1">바. 출가교화단 총단회</p>
 <p class="pl2">1) 총단회는 매년 1회 정기 모임을 가진다.</p>
 <p class="pl2">2) 단원간 화합, 단운영 사례발표, 교화담과 공부담 발표, 교정+감찰 보고 · 협의 및 교화단 운영의 효율화를 협의할 수 있다.</p>
@@ -986,6 +987,22 @@
     let tk=false;
     window.addEventListener('scroll',()=>{ if(!tk){tk=true;requestAnimationFrame(()=>{spy();tk=false;});} },{passive:true});
     window.addEventListener('resize',spy); spy();
+
+    /* 목차 항목을 한 줄로: 넘치면 글자 크기·자간을 조금씩 줄여 맞춤 (최소 10.5px, 그래도 넘치면 … 처리) */
+    function fit(){
+      side.querySelectorAll('a').forEach(a=>{
+        a.style.fontSize=''; a.style.letterSpacing='';
+        let fs=parseFloat(getComputedStyle(a).fontSize), ls=-0.02;
+        while(a.scrollWidth>a.clientWidth && (fs>10.5 || ls>-0.06)){
+          if(ls>-0.06) ls-=0.01; else fs-=0.5;
+          a.style.letterSpacing=ls.toFixed(2)+'em'; a.style.fontSize=fs+'px';
+        }
+        a.title=a.scrollWidth>a.clientWidth ? a.textContent.trim() : '';
+      });
+    }
+    let ft; window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120);});
+    btn.addEventListener('click',()=>requestAnimationFrame(fit));
+    fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
   const tabs=[...document.querySelectorAll('[role="tab"]')];

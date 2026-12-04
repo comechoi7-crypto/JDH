@@ -36,4 +36,20 @@
     let tk=false;
     window.addEventListener('scroll',()=>{ if(!tk){tk=true;requestAnimationFrame(()=>{spy();tk=false;});} },{passive:true});
     window.addEventListener('resize',spy); spy();
+
+    /* 목차 항목을 한 줄로: 넘치면 글자 크기·자간을 조금씩 줄여 맞춤 (최소 10.5px, 그래도 넘치면 … 처리) */
+    function fit(){
+      side.querySelectorAll('a').forEach(a=>{
+        a.style.fontSize=''; a.style.letterSpacing='';
+        let fs=parseFloat(getComputedStyle(a).fontSize), ls=-0.02;
+        while(a.scrollWidth>a.clientWidth && (fs>10.5 || ls>-0.06)){
+          if(ls>-0.06) ls-=0.01; else fs-=0.5;
+          a.style.letterSpacing=ls.toFixed(2)+'em'; a.style.fontSize=fs+'px';
+        }
+        a.title=a.scrollWidth>a.clientWidth ? a.textContent.trim() : '';
+      });
+    }
+    let ft; window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120);});
+    btn.addEventListener('click',()=>requestAnimationFrame(fit));
+    fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   })();
