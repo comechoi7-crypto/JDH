@@ -6,6 +6,7 @@
 - jaryojip_base.css    : 11월 자료집과 같은 디자인
 - jaryojip_base.js     : 탭·이전/다음 글·피드백 스크립트(11월과 같음)
 - jaryojip_fb.html     : 하단 의견 남기기 폼
+- jeolbu_motion.html   : 회순 '절부합절'·'절부분급'을 누르면 모션그래픽 재생 (영상: /JDH/assets/)
 - jaryojip_side.css/js : 왼쪽 따라다니는 목차(PC 사이드바, 휴대폰은 '목차' 버튼 → 서랍)
 그림(jaryojip/ 안): emblem.png, hd-cal-1203.jpg(항단훈련단회 일정(안), sik/hangdan112/schedule/a4.jpg), sb-page.jpg(신분검사 페이지 변경)
 """
@@ -746,6 +747,7 @@ function fallback(){{const a=document.createElement('textarea');a.value=s;a.styl
 '''
 
 # 줄 그은 문장 앞 번호 '2)'는 원본처럼 줄을 긋지 않는다
+page = page.replace('</body>', open(T('jeolbu_motion.html'), encoding='utf-8').read() + '\n</body>', 1)
 page = page.replace('<del>2) ', '2) <del>')
 # 피드백 폼: 12월 페이지로 구분
 page = page.replace("const PAGE = '원기111년 11월 정단회 자료집';", "const PAGE = '원기111년 12월 정단회 자료집';")
