@@ -1069,11 +1069,10 @@ function fallback(){const a=document.createElement('textarea');a.value=s;a.style
 </script>
 <style>
   /* 절부합절(목차 다음)·절부분급(맨 끝 안내 다음) 모션그래픽 */
-  .jbblk{margin:34px 0 8px;text-align:center}
-  .jbblk video{display:block;width:min(100%,440px);height:auto;margin:0 auto;border-radius:14px;background:var(--bg)}
-  .jbblk .jt{margin-top:10px;font-size:18px;font-weight:700;color:var(--accent);letter-spacing:.14em}
-  .jbblk .js{font-size:14px;color:var(--sub);margin-top:2px}
-  .jbblk .jr{margin-top:10px;font:inherit;font-size:13px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+  .jbblk{margin:48px 0 24px;text-align:center}
+  .jbblk video{display:block;width:min(100%,640px);height:auto;margin:0 auto;border-radius:14px;background:var(--bg)}
+  .jbblk .jt{margin-top:12px;font-size:20px;font-weight:700;color:var(--accent);letter-spacing:.14em}
+  .jbblk .js{font-size:15px;color:var(--sub);margin-top:2px}
   .order li button.jb{all:unset;cursor:pointer;color:var(--accent);font-weight:600}
   .order li button.jb::after{content:" ▶";font-size:.75em;color:var(--warm)}
   .order li button.jb:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -1089,16 +1088,19 @@ function fallback(){const a=document.createElement('textarea');a.value=s;a.style
       const at=document.querySelector(o.before); if(!at) return;
       const b=document.createElement('section'); b.className='jbblk'; b.id=o.id;
       b.innerHTML='<video muted playsinline preload="auto" src="'+o.src+'" aria-label="'+o.k+' 모션"></video>'+
-        '<div class="jt">'+o.k+'</div><div class="js">'+o.sub+'</div><button type="button" class="jr">↻ 다시 보기</button>';
+        '<div class="jt">'+o.k+'</div><div class="js">'+o.sub+'</div>';
       at.parentNode.insertBefore(b,at);
       const v=b.querySelector('video'); o.v=v;
       const play=()=>{ try{v.currentTime=0;}catch(e){} const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
       o.play=play;
-      b.querySelector('.jr').addEventListener('click',play);
+      /* 그 자리로 스크롤해 들어올 때마다 처음부터 재생, 벗어나면 처음으로 되돌려 둠 */
       if('IntersectionObserver' in window){
-        let done=false;
-        new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!done){ done=true; play(); } }),{threshold:.6}).observe(v);
-      }
+        let inView=false;
+        new IntersectionObserver(es=>es.forEach(e=>{
+          if(e.intersectionRatio>=.55 && !inView){ inView=true; play(); }
+          else if(e.intersectionRatio<.15 && inView){ inView=false; v.pause(); try{v.currentTime=0;}catch(x){} }
+        }),{threshold:[0,.15,.55]}).observe(v);
+      } else { v.controls=true; }
     });
     /* 회순의 '절부합절'·'절부분급' → 해당 자리로 이동해 재생 */
     document.querySelectorAll('.order li').forEach(li=>{
