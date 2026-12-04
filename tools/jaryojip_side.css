@@ -16,12 +16,12 @@
   #side .subs a.on .nm{color:var(--accent)}
   #side .lone{font-weight:600}
   #side-btn,#side-dim{display:none}
-  @media(min-width:1120px){
-    #side{--sw:clamp(240px,calc(50vw - 380px),290px);top:24px;left:max(12px,calc(50% - 388px - var(--sw)));width:var(--sw);max-height:calc(100vh - 48px);border-radius:12px;padding:14px 8px}
+  @media(min-width:1280px){
+    #side{--sw:clamp(230px,calc(50vw - 402px),290px);top:24px;left:max(12px,calc(50% - 390px - var(--sw)));width:var(--sw);max-height:calc(100vh - 48px);border-radius:12px;padding:14px 8px}
     nav.toc{display:none}
     section,h3.sub{scroll-margin-top:20px}
   }
-  @media(max-width:1119px){
+  @media(max-width:1279px){
     #side{top:0;left:0;bottom:0;width:min(300px,84vw);padding:20px 12px 28px;border-width:0 1px 0 0;transform:translateX(-102%);transition:transform .22s ease;box-shadow:4px 0 18px rgba(0,0,0,.12)}
     body.side-on #side{transform:none}
     #side-dim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:7}

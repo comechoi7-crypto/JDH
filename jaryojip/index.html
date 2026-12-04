@@ -168,12 +168,12 @@
   #side .subs a.on .nm{color:var(--accent)}
   #side .lone{font-weight:600}
   #side-btn,#side-dim{display:none}
-  @media(min-width:1120px){
-    #side{--sw:clamp(240px,calc(50vw - 380px),290px);top:24px;left:max(12px,calc(50% - 388px - var(--sw)));width:var(--sw);max-height:calc(100vh - 48px);border-radius:12px;padding:14px 8px}
+  @media(min-width:1280px){
+    #side{--sw:clamp(230px,calc(50vw - 402px),290px);top:24px;left:max(12px,calc(50% - 390px - var(--sw)));width:var(--sw);max-height:calc(100vh - 48px);border-radius:12px;padding:14px 8px}
     nav.toc{display:none}
     section,h3.sub{scroll-margin-top:20px}
   }
-  @media(max-width:1119px){
+  @media(max-width:1279px){
     #side{top:0;left:0;bottom:0;width:min(300px,84vw);padding:20px 12px 28px;border-width:0 1px 0 0;transform:translateX(-102%);transition:transform .22s ease;box-shadow:4px 0 18px rgba(0,0,0,.12)}
     body.side-on #side{transform:none}
     #side-dim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:7}
@@ -992,9 +992,11 @@
     function fit(){
       side.querySelectorAll('a').forEach(a=>{
         a.style.fontSize=''; a.style.letterSpacing='';
+        /* 보통 글씨와 굵은 글씨(읽는 위치 표시) 둘 다 한 줄에 들어가도록 맞춤 */
+        const over=()=>{ a.style.fontWeight='700'; const b=a.scrollWidth>a.clientWidth; a.style.fontWeight=''; return b||a.scrollWidth>a.clientWidth; };
         let fs=parseFloat(getComputedStyle(a).fontSize), ls=-0.02;
-        while(a.scrollWidth>a.clientWidth && (fs>10.5 || ls>-0.06)){
-          if(ls>-0.06) ls-=0.01; else fs-=0.5;
+        while(over() && (fs>10.5 || ls>-0.055)){
+          if(ls>-0.055) ls-=0.01; else fs-=0.5;
           a.style.letterSpacing=ls.toFixed(2)+'em'; a.style.fontSize=fs+'px';
         }
         a.title=a.scrollWidth>a.clientWidth ? a.textContent.trim() : '';
@@ -1002,7 +1004,8 @@
     }
     let ft; window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120);});
     btn.addEventListener('click',()=>requestAnimationFrame(fit));
-    fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+    fit(); if(document.fonts){ document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone',fit); }
+    window.addEventListener('load',fit); setTimeout(fit,1500);
   })();
 
   const tabs=[...document.querySelectorAll('[role="tab"]')];

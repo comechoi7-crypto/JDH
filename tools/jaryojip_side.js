@@ -41,9 +41,11 @@
     function fit(){
       side.querySelectorAll('a').forEach(a=>{
         a.style.fontSize=''; a.style.letterSpacing='';
+        /* 보통 글씨와 굵은 글씨(읽는 위치 표시) 둘 다 한 줄에 들어가도록 맞춤 */
+        const over=()=>{ a.style.fontWeight='700'; const b=a.scrollWidth>a.clientWidth; a.style.fontWeight=''; return b||a.scrollWidth>a.clientWidth; };
         let fs=parseFloat(getComputedStyle(a).fontSize), ls=-0.02;
-        while(a.scrollWidth>a.clientWidth && (fs>10.5 || ls>-0.06)){
-          if(ls>-0.06) ls-=0.01; else fs-=0.5;
+        while(over() && (fs>10.5 || ls>-0.055)){
+          if(ls>-0.055) ls-=0.01; else fs-=0.5;
           a.style.letterSpacing=ls.toFixed(2)+'em'; a.style.fontSize=fs+'px';
         }
         a.title=a.scrollWidth>a.clientWidth ? a.textContent.trim() : '';
@@ -51,5 +53,6 @@
     }
     let ft; window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120);});
     btn.addEventListener('click',()=>requestAnimationFrame(fit));
-    fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+    fit(); if(document.fonts){ document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone',fit); }
+    window.addEventListener('load',fit); setTimeout(fit,1500);
   })();
